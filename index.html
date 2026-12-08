@@ -3,185 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>經典偉特塔羅｜復古羊皮紙線上占卜與78張牌義圖鑑</title>
+  <title>聖殿古卷｜典藏版偉特塔羅占卜系統</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-table: #140f0c;
-      --bg-panel: rgba(29, 22, 18, 0.88);
-      --parchment: #ebd9b8;
-      --parchment-dark: #c8ae82;
-      --ink: #221912;
-      --gold: #c9a14a;
-      --gold-light: #ecd189;
-      --text-main: #efe6d5;
-      --text-muted: #b0a089;
+      --bg-void: #0d0907;
+      --bg-panel: rgba(24, 18, 14, 0.86);
+      --gold: #cfa349;
+      --gold-bright: #f2d588;
+      --gold-dim: rgba(207, 163, 73, 0.28);
+      --text-main: #f2eadc;
+      --text-muted: #ae9d85;
       --upright: #6ee7b7;
       --reversed: #fca5a5;
+      --fire: #f87171;
+      --water: #60a5fa;
+      --air: #facc15;
+      --earth: #4ade80;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Noto Serif TC', serif;
-      background-color: var(--bg-table);
+      background-color: var(--bg-void);
       background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(168, 121, 50, 0.16) 0%, transparent 60%),
-        radial-gradient(circle at 20% 80%, rgba(120, 62, 35, 0.15) 0%, transparent 50%),
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 6px);
+        radial-gradient(ellipse at 50% -10%, rgba(185, 134, 48, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(110, 52, 28, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(75, 45, 95, 0.12) 0%, transparent 45%);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.75;
+      overflow-x: hidden;
     }
 
-    /* Vintage Card Filter Modes */
-    body.style-vintage .real-card-img {
-      filter: sepia(0.32) contrast(1.06) brightness(0.95) saturate(0.88);
-    }
-    body.style-vintage .card-frame-mat {
-      background: linear-gradient(135deg, #e7d3ad, #d6bc8e);
-      box-shadow: inset 0 0 18px rgba(92, 60, 24, 0.45);
-    }
-    body.style-classic .real-card-img {
-      filter: none;
-    }
-    body.style-classic .card-frame-mat {
-      background: #f5efe2;
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .container {
-      max-width: 1180px;
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 1.5rem 1.25rem 4rem;
+      padding: 1.25rem 1.25rem 4.5rem;
     }
 
-    /* Top Nav & Header */
+    /* Card Style Modes */
+    body.style-vintage .real-card-img { filter: sepia(0.34) contrast(1.06) brightness(0.95) saturate(0.86); }
+    body.style-vintage .card-frame-mat {
+      background: linear-gradient(135deg, #e7d2ab, #d3b685);
+      box-shadow: inset 0 0 18px rgba(85, 52, 18, 0.48);
+    }
+    body.style-classic .real-card-img { filter: none; }
+    body.style-classic .card-frame-mat { background: #f6f0e4; }
+    body.style-darkgold .real-card-img { filter: sepia(0.65) contrast(1.22) brightness(0.78) hue-rotate(-8deg); }
+    body.style-darkgold .card-frame-mat {
+      background: linear-gradient(135deg, #3c2c18, #1f160c);
+      border-color: var(--gold) !important;
+      box-shadow: inset 0 0 22px rgba(207, 163, 73, 0.35);
+    }
+
+    /* Top Status Bar & Moon Widget */
+    .top-utility {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 1.1rem;
+      background: rgba(18, 13, 10, 0.85);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      margin-bottom: 1.6rem;
+      backdrop-filter: blur(10px);
+      font-size: 0.88rem;
+    }
+
+    .moon-widget {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--gold-bright);
+    }
+
+    .moon-tip { color: var(--text-muted); font-size: 0.82rem; }
+
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill-btn {
+      background: rgba(207, 163, 73, 0.08);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-bright);
+      padding: 0.38rem 0.85rem;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .pill-btn:hover, .pill-btn.active {
+      background: rgba(207, 163, 73, 0.22);
+      border-color: var(--gold);
+    }
+
+    /* Header */
     header {
       text-align: center;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid rgba(201, 161, 74, 0.25);
       margin-bottom: 2rem;
     }
 
-    .brand-ornament {
-      color: var(--gold);
-      font-size: 1.1rem;
-      letter-spacing: 0.4em;
-      margin-bottom: 0.4rem;
+    .astrolabe-svg {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 0.35rem;
+      animation: slowSpin 45s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     h1 {
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      color: var(--gold-light);
-      letter-spacing: 0.16em;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      color: var(--gold-bright);
+      letter-spacing: 0.2em;
       font-weight: 700;
-      text-shadow: 0 2px 16px rgba(201, 161, 74, 0.25);
+      text-shadow: 0 2px 24px rgba(207, 163, 73, 0.35);
     }
 
     .subtitle {
       color: var(--text-muted);
       font-size: 0.96rem;
-      margin-top: 0.35rem;
+      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
     }
 
-    .nav-bar {
+    .nav-tabs {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      align-items: center;
-      gap: 0.85rem;
-      margin-top: 1.4rem;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
     }
 
-    .tab-btn {
-      background: rgba(20, 15, 12, 0.75);
-      border: 1px solid rgba(201, 161, 74, 0.35);
+    .nav-tab {
+      background: rgba(24, 18, 14, 0.75);
+      border: 1px solid var(--gold-dim);
       color: var(--text-muted);
-      padding: 0.6rem 1.5rem;
-      border-radius: 8px;
+      padding: 0.65rem 1.6rem;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.98rem;
       cursor: pointer;
       transition: all 0.25s;
       letter-spacing: 0.08em;
     }
 
-    .tab-btn.active, .tab-btn:hover {
-      background: rgba(201, 161, 74, 0.18);
+    .nav-tab.active, .nav-tab:hover {
+      background: linear-gradient(135deg, rgba(207, 163, 73, 0.22), rgba(145, 98, 32, 0.14));
       border-color: var(--gold);
-      color: var(--gold-light);
+      color: var(--gold-bright);
+      box-shadow: 0 4px 16px rgba(207, 163, 73, 0.18);
     }
 
-    .style-toggle-btn {
-      background: rgba(235, 217, 184, 0.1);
-      border: 1px dashed rgba(201, 161, 74, 0.5);
-      color: var(--gold-light);
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.25s;
-    }
-
-    .style-toggle-btn:hover {
-      background: rgba(201, 161, 74, 0.2);
-    }
-
-    /* Panels */
+    /* Ornate Grimoire Panel */
     .panel {
+      position: relative;
       background: var(--bg-panel);
-      border: 1px solid rgba(201, 161, 74, 0.32);
-      border-radius: 14px;
-      padding: 1.8rem;
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(207, 163, 73, 0.35);
+      border-radius: 16px;
+      padding: 2rem;
       margin-bottom: 2rem;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(207, 163, 73, 0.08);
     }
 
-    .form-group {
-      margin-bottom: 1.4rem;
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--gold);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0.7;
     }
+    .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+    .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-radius: 0 4px 0 0; }
+    .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-radius: 0 0 0 4px; }
+    .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
 
-    label.section-label {
+    .form-group { margin-bottom: 1.5rem; }
+    .section-label {
       display: block;
-      color: var(--gold-light);
+      color: var(--gold-bright);
       font-weight: 600;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.65rem;
       letter-spacing: 0.06em;
     }
 
-    input[type="text"] {
-      width: 100%;
-      padding: 0.85rem 1.1rem;
-      border-radius: 8px;
-      border: 1px solid rgba(201, 161, 74, 0.35);
-      background: rgba(14, 10, 8, 0.85);
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 1rem;
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
     }
 
-    input[type="text"]:focus {
+    .topic-chip {
+      background: rgba(13, 9, 7, 0.7);
+      border: 1px solid var(--gold-dim);
+      color: var(--text-muted);
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .topic-chip.active {
+      background: rgba(207, 163, 73, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid rgba(207, 163, 73, 0.35);
+      background: rgba(11, 8, 6, 0.88);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input[type="text"]:focus, textarea:focus {
       outline: none;
       border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(207, 163, 73, 0.2);
     }
 
     .option-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.85rem;
     }
 
     .choice-card {
-      background: rgba(14, 10, 8, 0.72);
-      border: 1px solid rgba(201, 161, 74, 0.25);
-      border-radius: 10px;
+      background: rgba(13, 9, 7, 0.72);
+      border: 1px solid rgba(207, 163, 73, 0.24);
+      border-radius: 11px;
       padding: 0.95rem 1rem;
       text-align: left;
       color: var(--text-main);
@@ -190,22 +276,12 @@
       transition: all 0.25s;
     }
 
-    .choice-card strong {
-      display: block;
-      color: var(--gold-light);
-      font-size: 1rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .choice-card span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
+    .choice-card strong { display: block; color: var(--gold-bright); font-size: 1rem; margin-bottom: 0.2rem; }
+    .choice-card span { font-size: 0.83rem; color: var(--text-muted); }
     .choice-card.active {
       border-color: var(--gold);
-      background: rgba(201, 161, 74, 0.14);
-      box-shadow: 0 0 15px rgba(201, 161, 74, 0.18);
+      background: rgba(207, 163, 73, 0.14);
+      box-shadow: 0 0 18px rgba(207, 163, 73, 0.16);
     }
 
     .deck-mode-row {
@@ -216,34 +292,35 @@
 
     .deck-mode-btn {
       flex: 1;
-      min-width: 200px;
+      min-width: 220px;
       padding: 0.75rem 1rem;
-      border-radius: 8px;
-      background: rgba(14, 10, 8, 0.7);
-      border: 1px solid rgba(201, 161, 74, 0.25);
+      border-radius: 10px;
+      background: rgba(13, 9, 7, 0.72);
+      border: 1px solid rgba(207, 163, 73, 0.24);
       color: var(--text-muted);
       font-family: inherit;
       cursor: pointer;
       transition: all 0.25s;
+      text-align: left;
     }
 
     .deck-mode-btn.active {
       border-color: var(--gold);
-      color: var(--gold-light);
-      background: rgba(201, 161, 74, 0.14);
+      color: var(--gold-bright);
+      background: rgba(207, 163, 73, 0.14);
     }
 
     .action-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 1rem;
+      gap: 0.9rem;
       margin-top: 1.5rem;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #b88b35, #e2c275, #a97b28);
-      color: #1a120b;
+      background: linear-gradient(135deg, #b88b35, #ebd082, #9e7122);
+      color: #160f09;
       border: none;
       padding: 0.9rem 2.4rem;
       border-radius: 50px;
@@ -252,32 +329,27 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       cursor: pointer;
-      box-shadow: 0 4px 18px rgba(201, 161, 74, 0.3);
+      box-shadow: 0 6px 22px rgba(207, 163, 73, 0.32);
       transition: transform 0.2s, box-shadow 0.25s;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(201, 161, 74, 0.5);
-    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(207, 163, 73, 0.52); }
 
     .btn-secondary {
-      background: transparent;
-      color: var(--gold-light);
+      background: rgba(24, 18, 14, 0.8);
+      color: var(--gold-bright);
       border: 1px solid var(--gold);
-      padding: 0.75rem 1.8rem;
+      padding: 0.68rem 1.5rem;
       border-radius: 50px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: all 0.25s;
     }
 
-    .btn-secondary:hover {
-      background: rgba(201, 161, 74, 0.15);
-    }
+    .btn-secondary:hover { background: rgba(207, 163, 73, 0.16); }
 
-    /* Interactive Overlapping Deck Spread */
+    /* Deck Spread Fan */
     .status-bar {
       display: flex;
       flex-wrap: wrap;
@@ -285,23 +357,20 @@
       align-items: center;
       gap: 1rem;
       margin-bottom: 1.25rem;
-      padding: 0.85rem 1.25rem;
-      background: rgba(29, 22, 18, 0.75);
-      border: 1px solid rgba(201, 161, 74, 0.28);
-      border-radius: 10px;
+      padding: 0.9rem 1.3rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
     }
 
-    .status-text {
-      color: var(--gold-light);
-      font-size: 1.05rem;
-    }
+    .status-text { color: var(--gold-bright); font-size: 1.05rem; font-weight: 600; }
 
     .deck-spread-container {
-      padding: 1.5rem 1rem 2rem;
+      padding: 1.6rem 1rem 2rem;
       margin-bottom: 2rem;
-      background: rgba(12, 9, 7, 0.6);
-      border: 1px solid rgba(201, 161, 74, 0.2);
-      border-radius: 14px;
+      background: rgba(13, 9, 7, 0.72);
+      border: 1px solid rgba(207, 163, 73, 0.22);
+      border-radius: 16px;
       text-align: center;
     }
 
@@ -310,68 +379,96 @@
       flex-wrap: wrap;
       justify-content: center;
       padding-left: 34px;
-      gap: 6px 0;
+      gap: 8px 0;
     }
 
     .deck-back-card {
       width: 58px;
       height: 98px;
       margin-left: -34px;
-      border-radius: 6px;
-      background: linear-gradient(145deg, #2b211b, #17110d);
-      border: 1.5px solid #b58d3d;
-      box-shadow: -2px 3px 8px rgba(0, 0, 0, 0.65);
+      border-radius: 7px;
+      background: linear-gradient(145deg, #2b2019, #150f0b);
+      border: 1.5px solid #b58c3c;
+      box-shadow: -3px 4px 10px rgba(0, 0, 0, 0.7);
       cursor: pointer;
       position: relative;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s, opacity 0.25s;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .deck-back-card::before {
-      content: "❖";
-      color: rgba(201, 161, 74, 0.65);
-      font-size: 1.1rem;
-    }
-
+    .deck-back-card::before { content: "❖"; color: rgba(207, 163, 73, 0.65); font-size: 1.05rem; }
     .deck-back-card::after {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border: 1px solid rgba(201, 161, 74, 0.28);
-      border-radius: 3px;
+      content: ""; position: absolute; inset: 4px;
+      border: 1px solid rgba(207, 163, 73, 0.26); border-radius: 4px;
     }
 
     .deck-back-card:hover:not(.picked) {
-      transform: translateY(-16px) scale(1.06);
-      z-index: 20;
-      border-color: var(--gold-light);
-      box-shadow: 0 10px 20px rgba(201, 161, 74, 0.35);
+      transform: translateY(-18px) scale(1.08);
+      z-index: 30;
+      border-color: var(--gold-bright);
+      box-shadow: 0 12px 24px rgba(207, 163, 73, 0.38);
     }
 
     .deck-back-card.picked {
-      opacity: 0.12;
+      opacity: 0.1;
       pointer-events: none;
-      transform: translateY(10px) scale(0.88);
+      transform: translateY(12px) scale(0.85);
     }
 
     @keyframes shuffleWave {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-10px); }
     }
+    .shuffling .deck-back-card { animation: shuffleWave 0.32s ease-in-out 2; }
 
-    .shuffling .deck-back-card {
-      animation: shuffleWave 0.35s ease-in-out 2;
-    }
-
-    /* Drawn Cards Stage */
+    /* Altar Stage & Celtic Cross Spatial Grid */
     .stage {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 1.8rem;
       margin-bottom: 2.5rem;
+    }
+
+    .stage.celtic-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 190px));
+      grid-template-rows: repeat(4, auto);
+      gap: 1.25rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .celtic-grid .pos-4 { grid-column: 2; grid-row: 1; } /* Conscious */
+    .celtic-grid .pos-3 { grid-column: 1; grid-row: 2; } /* Past */
+    .celtic-grid .pos-center-pair {
+      grid-column: 2;
+      grid-row: 2;
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      transform: scale(0.92);
+    }
+    .celtic-grid .pos-5 { grid-column: 3; grid-row: 2; } /* Near Future */
+    .celtic-grid .pos-2 { grid-column: 2; grid-row: 3; } /* Subconscious */
+    .celtic-grid .pos-9 { grid-column: 4; grid-row: 1; } /* Outcome */
+    .celtic-grid .pos-8 { grid-column: 4; grid-row: 2; } /* Hopes/Fears */
+    .celtic-grid .pos-7 { grid-column: 4; grid-row: 3; } /* Environment */
+    .celtic-grid .pos-6 { grid-column: 4; grid-row: 4; } /* Self */
+
+    @media (max-width: 900px) {
+      .stage.celtic-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.4rem;
+      }
+      .celtic-grid .pos-center-pair {
+        transform: none;
+        flex-wrap: wrap;
+        gap: 1.4rem;
+      }
     }
 
     .slot-wrapper {
@@ -381,20 +478,28 @@
     }
 
     .slot-label {
-      color: var(--gold-light);
-      font-size: 0.92rem;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.65rem;
-      background: rgba(201, 161, 74, 0.12);
-      padding: 0.2rem 0.9rem;
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.55rem;
+      background: rgba(207, 163, 73, 0.12);
+      padding: 0.2rem 0.75rem;
       border-radius: 20px;
-      border: 1px solid rgba(201, 161, 74, 0.3);
+      border: 1px solid rgba(207, 163, 73, 0.32);
+      text-align: center;
     }
 
+    /* 3D Tarot Card + Interactive Foil Sheen */
     .tarot-card {
-      width: 196px;
-      height: 336px;
+      width: 184px;
+      height: 314px;
       perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .celtic-grid .tarot-card {
+      width: 152px;
+      height: 260px;
     }
 
     .tarot-inner {
@@ -414,51 +519,77 @@
       inset: 0;
       backface-visibility: hidden;
       border-radius: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78);
       overflow: hidden;
     }
 
     .card-back {
-      background: linear-gradient(145deg, #271d17, #130d0a);
+      background: linear-gradient(145deg, #271d17, #120c09);
       border: 2px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 10px;
+      transition: box-shadow 0.3s;
+    }
+
+    .tarot-card:not(.flipped):hover .card-back {
+      box-shadow: 0 0 24px rgba(207, 163, 73, 0.45);
     }
 
     .card-back-inner {
       width: 100%;
       height: 100%;
-      border: 1px solid rgba(201, 161, 74, 0.45);
+      border: 1px solid rgba(207, 163, 73, 0.45);
       border-radius: 7px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 2.2rem;
+      gap: 0.4rem;
       color: var(--gold);
-      background-image: radial-gradient(circle, rgba(201, 161, 74, 0.12) 0%, transparent 70%);
+      background-image: radial-gradient(circle, rgba(207, 163, 73, 0.14) 0%, transparent 70%);
+    }
+
+    .tap-hint {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
     }
 
     .card-front {
       transform: rotateY(180deg);
-      border: 2px solid #8f6f36;
-      padding: 8px;
+      border: 2px solid #8c6c34;
+      padding: 7px;
       display: flex;
       flex-direction: column;
+      position: relative;
     }
+
+    .foil-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(242, 213, 136, 0.35) 0%, transparent 55%);
+      mix-blend-mode: overlay;
+      z-index: 5;
+    }
+
+    .tarot-card.flipped:hover .foil-overlay { opacity: 1; }
 
     .card-frame-mat {
       flex: 1;
       border-radius: 7px;
-      padding: 6px;
+      padding: 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(60, 42, 22, 0.35);
+      border: 1px solid rgba(60, 42, 22, 0.38);
     }
 
     .card-visual-wrap {
@@ -468,12 +599,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: transform 0.3s;
     }
 
-    .card-visual-wrap.reversed {
-      transform: rotate(180deg);
-    }
+    .card-visual-wrap.reversed { transform: rotate(180deg); }
 
     .real-card-img {
       width: 100%;
@@ -490,69 +618,77 @@
       justify-content: space-between;
       width: 100%;
       height: 100%;
-      padding: 1rem 0.5rem;
-      color: var(--ink);
-      border: 1.5px solid var(--ink);
+      padding: 0.9rem 0.5rem;
+      color: #221810;
+      border: 1.5px solid #221810;
       text-align: center;
     }
-
-    .fallback-art.show {
-      display: flex;
-    }
+    .fallback-art.show { display: flex; }
 
     .card-caption-below {
-      margin-top: 0.6rem;
+      margin-top: 0.5rem;
       text-align: center;
+      min-height: 1.8rem;
+      opacity: 0;
+      transition: opacity 0.4s;
     }
 
-    .card-caption-name {
-      font-weight: 700;
-      color: var(--gold-light);
-      font-size: 1.05rem;
-    }
+    .card-caption-below.revealed { opacity: 1; }
+
+    .card-caption-name { font-weight: 700; color: var(--gold-bright); font-size: 0.98rem; }
 
     .badge {
       display: inline-block;
-      padding: 0.15rem 0.55rem;
+      padding: 0.12rem 0.5rem;
       border-radius: 5px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      margin-left: 0.35rem;
+      margin-left: 0.3rem;
     }
+    .badge.upright { background: rgba(110, 231, 183, 0.14); color: var(--upright); border: 1px solid rgba(110, 231, 183, 0.35); }
+    .badge.reversed { background: rgba(252, 165, 165, 0.14); color: var(--reversed); border: 1px solid rgba(252, 165, 165, 0.35); }
 
-    .badge.upright {
-      background: rgba(110, 231, 183, 0.14);
-      color: var(--upright);
-      border: 1px solid rgba(110, 231, 183, 0.35);
-    }
-
-    .badge.reversed {
-      background: rgba(252, 165, 165, 0.14);
-      color: var(--reversed);
-      border: 1px solid rgba(252, 165, 165, 0.35);
-    }
-
-    /* Reading Section */
-    .reading-section {
-      display: none;
-      animation: fadeUp 0.6s ease forwards;
-    }
-
-    .reading-section.visible {
-      display: block;
-    }
+    /* Reading Section + Element Analysis */
+    .reading-section { display: none; animation: fadeUp 0.65s ease forwards; }
+    .reading-section.visible { display: block; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .synthesis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .elem-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .elem-name { width: 88px; color: var(--text-main); }
+    .elem-bar-bg {
+      flex: 1;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .elem-bar-fill { height: 100%; border-radius: 10px; transition: width 0.9s ease; }
+    .elem-pct { width: 42px; text-align: right; color: var(--text-muted); font-size: 0.84rem; }
+
     .interp-item {
       background: var(--bg-panel);
-      border: 1px solid rgba(201, 161, 74, 0.3);
-      border-radius: 12px;
-      padding: 1.4rem;
-      margin-bottom: 1.15rem;
+      border: 1px solid rgba(207, 163, 73, 0.28);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-bottom: 1rem;
       display: flex;
       gap: 1.25rem;
       align-items: flex-start;
@@ -564,60 +700,23 @@
       flex-shrink: 0;
       border-radius: 6px;
       padding: 4px;
-      border: 1px solid #8f6f36;
+      border: 1px solid #8c6c34;
     }
+    .interp-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+    .interp-thumb.reversed img { transform: rotate(180deg); }
 
-    .interp-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 3px;
-    }
-
-    .interp-thumb.reversed img {
-      transform: rotate(180deg);
-    }
-
-    .interp-body {
-      flex: 1;
-    }
-
-    .interp-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.45rem;
-    }
-
+    .interp-body { flex: 1; }
+    .interp-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-bottom: 0.45rem; }
     .interp-pos {
-      font-size: 0.82rem;
-      color: var(--gold-light);
-      background: rgba(201, 161, 74, 0.15);
-      padding: 0.15rem 0.65rem;
-      border-radius: 12px;
-      border: 1px solid rgba(201, 161, 74, 0.3);
+      font-size: 0.82rem; color: var(--gold-bright);
+      background: rgba(207, 163, 73, 0.15); padding: 0.15rem 0.65rem;
+      border-radius: 12px; border: 1px solid rgba(207, 163, 73, 0.3);
     }
+    .interp-name { font-size: 1.2rem; font-weight: 700; color: var(--gold-bright); }
+    .interp-en { font-family: 'Cinzel', serif; font-size: 0.78rem; color: var(--text-muted); }
+    .interp-keywords { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.45rem; }
 
-    .interp-name {
-      font-size: 1.22rem;
-      font-weight: 700;
-      color: var(--gold-light);
-    }
-
-    .interp-en {
-      font-family: 'Cinzel', serif;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .interp-keywords {
-      color: var(--gold);
-      font-size: 0.9rem;
-      margin-bottom: 0.5rem;
-    }
-
-    /* Gallery View */
+    /* Gallery & Journal */
     .gallery-controls {
       display: flex;
       flex-wrap: wrap;
@@ -627,83 +726,83 @@
       margin-bottom: 1.5rem;
     }
 
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .filter-pill {
-      background: rgba(14, 10, 8, 0.75);
-      border: 1px solid rgba(201, 161, 74, 0.3);
+      background: rgba(13, 9, 7, 0.75);
+      border: 1px solid var(--gold-dim);
       color: var(--text-muted);
-      padding: 0.45rem 1rem;
+      padding: 0.42rem 0.95rem;
       border-radius: 20px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.2s;
     }
-
     .filter-pill.active, .filter-pill:hover {
-      background: rgba(201, 161, 74, 0.2);
+      background: rgba(207, 163, 73, 0.2);
       border-color: var(--gold);
-      color: var(--gold-light);
+      color: var(--gold-bright);
     }
 
-    .search-box {
-      width: 240px !important;
-      padding: 0.5rem 0.9rem !important;
-      font-size: 0.92rem !important;
-    }
+    .search-box { width: 240px !important; padding: 0.48rem 0.9rem !important; font-size: 0.9rem !important; }
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1.1rem;
     }
 
     .gallery-card {
-      background: rgba(25, 19, 15, 0.85);
-      border: 1px solid rgba(201, 161, 74, 0.28);
+      background: rgba(22, 16, 12, 0.88);
+      border: 1px solid rgba(207, 163, 73, 0.28);
       border-radius: 10px;
-      padding: 0.6rem;
+      padding: 0.55rem;
       cursor: pointer;
       transition: transform 0.25s, border-color 0.25s;
       text-align: center;
     }
+    .gallery-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .gallery-img-box { aspect-ratio: 3 / 5.1; border-radius: 6px; padding: 5px; margin-bottom: 0.5rem; overflow: hidden; }
+    .gallery-title { font-size: 0.94rem; font-weight: 600; color: var(--gold-bright); }
+    .gallery-sub { font-family: 'Cinzel', serif; font-size: 0.66rem; color: var(--text-muted); }
 
-    .gallery-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
+    .journal-entry {
+      background: rgba(15, 11, 8, 0.85);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
     }
 
-    .gallery-img-box {
-      aspect-ratio: 3 / 5.1;
+    .journal-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      color: var(--gold-bright);
+    }
+
+    .journal-cards-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.65rem 0;
+    }
+
+    .journal-chip {
+      background: rgba(207, 163, 73, 0.12);
+      border: 1px solid var(--gold-dim);
+      padding: 0.2rem 0.65rem;
       border-radius: 6px;
-      padding: 5px;
-      margin-bottom: 0.55rem;
-      overflow: hidden;
-    }
-
-    .gallery-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--gold-light);
-    }
-
-    .gallery-sub {
-      font-family: 'Cinzel', serif;
-      font-size: 0.68rem;
-      color: var(--text-muted);
+      font-size: 0.84rem;
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 6, 5, 0.85);
-      backdrop-filter: blur(5px);
+      background: rgba(7, 5, 4, 0.86);
+      backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -712,10 +811,10 @@
     }
 
     .modal-content {
-      background: #1b1410;
+      background: #1a130e;
       border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      max-width: 720px;
+      border-radius: 16px;
+      max-width: 740px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
@@ -728,124 +827,125 @@
 
     .modal-close {
       position: absolute;
-      top: 1rem;
-      right: 1.2rem;
+      top: 0.85rem;
+      right: 1.15rem;
       background: none;
       border: none;
-      color: var(--gold-light);
-      font-size: 1.6rem;
+      color: var(--gold-bright);
+      font-size: 1.7rem;
       cursor: pointer;
     }
 
-    .modal-card-preview {
-      width: 190px;
-      flex-shrink: 0;
-      margin: 0 auto;
-    }
-
-    .modal-card-preview .card-frame-mat {
-      aspect-ratio: 3 / 5.15;
-      border-radius: 8px;
-    }
-
-    .modal-info {
-      flex: 1;
-      min-width: 250px;
-    }
-
-    .modal-info h3 {
-      font-size: 1.5rem;
-      color: var(--gold-light);
-      margin-bottom: 0.2rem;
-    }
-
-    .modal-meta {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-
+    .modal-card-preview { width: 185px; flex-shrink: 0; margin: 0 auto; }
+    .modal-card-preview .card-frame-mat { aspect-ratio: 3 / 5.15; border-radius: 8px; }
+    .modal-info { flex: 1; min-width: 250px; }
     .modal-block {
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       padding: 0.85rem;
-      background: rgba(12, 9, 7, 0.6);
+      background: rgba(11, 8, 6, 0.65);
       border-radius: 8px;
       border-left: 3px solid var(--gold);
     }
 
-    .modal-block h4 {
-      margin-bottom: 0.35rem;
-      font-size: 0.98rem;
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #221912;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 0.65rem 1.4rem;
+      border-radius: 30px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 200;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     footer {
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       margin-top: 3.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(201, 161, 74, 0.2);
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(207, 163, 73, 0.2);
     }
 
     @media (max-width: 640px) {
-      .deck-back-card {
-        width: 46px;
-        height: 78px;
-        margin-left: -28px;
-      }
-      .deck-fan {
-        padding-left: 28px;
-      }
-      .tarot-card {
-        width: 156px;
-        height: 268px;
-      }
-      .interp-item {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-      }
-      .interp-header {
-        justify-content: center;
-      }
+      .deck-back-card { width: 46px; height: 78px; margin-left: -28px; }
+      .deck-fan { padding-left: 28px; }
+      .tarot-card { width: 152px; height: 262px; }
+      .interp-item { flex-direction: column; align-items: center; text-align: center; }
+      .interp-header { justify-content: center; }
     }
   </style>
 </head>
 <body class="style-vintage">
 
-  <div class="container">
-    <header>
-      <div class="brand-ornament">☽ ✦ 經典偉特 ✦ ☾</div>
-      <h1>古卷偉特塔羅室</h1>
-      <p class="subtitle">完整 78 張偉特塔羅牌・復古羊皮紙牌面・正逆位深度占卜</p>
+  <canvas id="dustCanvas"></canvas>
 
-      <nav class="nav-bar">
-        <button type="button" class="tab-btn active" id="tabDivination">🔮 線上抽牌占卜</button>
-        <button type="button" class="tab-btn" id="tabGallery">📜 78張牌義圖鑑</button>
-        <button type="button" class="style-toggle-btn" id="styleToggleBtn">🎨 牌面：復古羊皮紙</button>
+  <div class="app-shell">
+    <!-- Top Utility Bar -->
+    <div class="top-utility">
+      <div class="moon-widget">
+        <span id="moonEmoji" style="font-size: 1.25rem;">🌙</span>
+        <div>
+          <strong id="moonPhaseName">計算月相中...</strong>
+          <span class="moon-tip" id="moonAdvice"></span>
+        </div>
+      </div>
+      <div class="utility-controls">
+        <button type="button" class="pill-btn" id="styleToggleBtn">🎨 風格：復古羊皮紙</button>
+        <button type="button" class="pill-btn" id="soundToggleBtn">🔇 頌缽音效：關</button>
+      </div>
+    </div>
+
+    <header>
+      <svg class="astrolabe-svg" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" stroke="#cfa349" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <circle cx="50" cy="50" r="32" stroke="#cfa349" stroke-width="1"/>
+        <polygon points="50,10 61,40 90,50 61,60 50,90 39,60 10,50 39,40" stroke="#f2d588" stroke-width="1.2" fill="rgba(207,163,73,0.1)"/>
+        <circle cx="50" cy="50" r="6" fill="#f2d588"/>
+      </svg>
+      <h1>聖殿古卷塔羅室</h1>
+      <p class="subtitle">經典 78 張偉特牌陣・凱爾特十字深層解讀・四元素靈性能量分析</p>
+
+      <nav class="nav-tabs">
+        <button type="button" class="nav-tab active" data-view="divinationView">🔮 儀式占卜</button>
+        <button type="button" class="nav-tab" data-view="galleryView">📜 78張牌義圖鑑</button>
+        <button type="button" class="nav-tab" data-view="journalView">📖 占卜手札 <span id="journalCount">(0)</span></button>
       </nav>
     </header>
 
     <!-- VIEW 1: DIVINATION -->
     <main id="divinationView">
       <section id="setupPanel" class="panel">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+
         <div class="form-group">
-          <label class="section-label" for="questionInput">一、在心中默念或寫下你想詢問的問題（選填）</label>
-          <input type="text" id="questionInput" placeholder="例如：近期財運與工作發展？／他對我的真實想法是什麼？" />
+          <label class="section-label">一、選擇占卜領域與默念問題</label>
+          <div class="topic-chips">
+            <button type="button" class="topic-chip active" data-topic="綜合運勢">✦ 綜合運勢</button>
+            <button type="button" class="topic-chip" data-topic="愛情關係">💞 愛情關係</button>
+            <button type="button" class="topic-chip" data-topic="事業財富">👑 事業財富</button>
+            <button type="button" class="topic-chip" data-topic="心靈成長">🌙 心靈成長</button>
+          </div>
+          <input type="text" id="questionInput" placeholder="在心中默念或輸入你的問題（選填），例如：未來三個月我的工作轉折點為何？" />
         </div>
 
         <div class="form-group">
-          <label class="section-label">二、選擇使用牌組範圍</label>
+          <label class="section-label">二、選擇牌組範圍</label>
           <div class="deck-mode-row">
             <button type="button" class="deck-mode-btn active" data-mode="full">
-              <strong>完整 78 張偉特牌組</strong>（22 大阿爾克那 + 56 小阿爾克那）
+              <strong>完整 78 張偉特牌組</strong><br><span style="font-size:0.82rem;">22 張大阿爾克那 ＋ 56 張小阿爾克那（精準細節）</span>
             </button>
             <button type="button" class="deck-mode-btn" data-mode="major">
-              <strong>僅 22 張大阿爾克那</strong>（聚焦人生重大課題與核心能量）
+              <strong>僅 22 張大阿爾克那</strong><br><span style="font-size:0.82rem;">聚焦靈魂課題、重大人生方向與宿命能量</span>
             </button>
           </div>
         </div>
@@ -855,34 +955,39 @@
           <div class="option-grid">
             <button type="button" class="choice-card active" data-spread="daily">
               <strong>每日單張指引（1 張）</strong>
-              <span>快速獲得核心啟示、今日運勢或直覺解答。</span>
+              <span>快速獲得核心啟示、今日能量與直接建議。</span>
             </button>
             <button type="button" class="choice-card" data-spread="time">
               <strong>時間之流牌陣（3 張）</strong>
-              <span>依序解析「過去成因・現在處境・未來趨勢」。</span>
+              <span>解析「過去成因・現在處境・未來發展」。</span>
             </button>
             <button type="button" class="choice-card" data-spread="love">
-              <strong>關係維納斯（3 張）</strong>
-              <span>針對情感與合作：「你的狀態・對方心意・關係走向」。</span>
+              <strong>維納斯之愛（3 張）</strong>
+              <span>剖析「你的狀態・對方心意・關係走向」。</span>
             </button>
             <button type="button" class="choice-card" data-spread="pentagram">
-              <strong>五芒星深度解析（5 張）</strong>
-              <span>剖析「現況・阻礙・潛意識・建議行動・最終結果」。</span>
+              <strong>五芒星陣（5 張）</strong>
+              <span>深入「現況・阻礙・潛意識・建議・結果」。</span>
+            </button>
+            <button type="button" class="choice-card" data-spread="celtic">
+              <strong>凱爾特十字（10 張・經典大牌陣）</strong>
+              <span>最完整的立體十字陣，全面洞悉內外局勢與最終走向。</span>
             </button>
           </div>
         </div>
 
         <div class="action-row">
-          <button id="startBtn" class="btn-primary">洗牌並展開牌陣</button>
+          <button id="startBtn" class="btn-primary">開始洗牌儀式</button>
         </div>
       </section>
 
       <section id="readingArea" class="hidden">
-        <div class="status-bar" id="statusBar">
+        <div class="status-bar">
           <span class="status-text" id="statusText">正在洗牌中...</span>
-          <div>
-            <button type="button" class="btn-secondary" id="quickDrawBtn" style="padding: 0.45rem 1.1rem; font-size: 0.88rem;">⚡ 隨機快抽</button>
-            <button type="button" class="btn-secondary" id="abortBtn" style="padding: 0.45rem 1.1rem; font-size: 0.88rem; margin-left: 0.4rem;">返回重設</button>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary hidden" id="quickDrawBtn" style="padding:0.42rem 1.05rem;">⚡ 隨機快抽</button>
+            <button type="button" class="btn-secondary hidden" id="revealAllBtn" style="padding:0.42rem 1.05rem;">✨ 一鍵全翻並解析</button>
+            <button type="button" class="btn-secondary" id="abortBtn" style="padding:0.42rem 1.05rem;">返回重設</button>
           </div>
         </div>
 
@@ -893,13 +998,33 @@
         <div id="stage" class="stage"></div>
 
         <div id="readingSection" class="reading-section">
-          <div style="text-align: center; margin-bottom: 1.5rem;">
-            <h2 style="color: var(--gold-light); letter-spacing: 0.12em;">✦ 牌義解析結果 ✦</h2>
+          <div style="text-align: center; margin-bottom: 1.6rem;">
+            <h2 style="color: var(--gold-bright); letter-spacing: 0.14em;">✦ 聖殿牌陣深度解析 ✦</h2>
             <p id="questionDisplay" style="color: var(--text-muted); margin-top: 0.3rem;"></p>
           </div>
+
+          <!-- Element Analysis & Synthesis -->
+          <div class="synthesis-grid">
+            <div class="panel" style="margin-bottom:0; padding:1.4rem;">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <h3 style="color:var(--gold-bright); margin-bottom:0.9rem; font-size:1.1rem;">⚖️ 四元素能量分佈</h3>
+              <div id="elementBars"></div>
+              <div id="ratioSummary" style="margin-top:0.8rem; font-size:0.86rem; color:var(--text-muted);"></div>
+            </div>
+
+            <div class="panel" style="margin-bottom:0; padding:1.4rem;">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <h3 style="color:var(--gold-bright); margin-bottom:0.8rem; font-size:1.1rem;">📜 占卜師綜合靈性結語</h3>
+              <p id="holisticSummary" style="font-size:0.96rem; text-align:justify;"></p>
+            </div>
+          </div>
+
           <div id="interpretationsList"></div>
+
           <div class="action-row">
-            <button id="resetBtn" class="btn-primary">再次占卜</button>
+            <button type="button" id="saveJournalBtn" class="btn-secondary">💾 收藏至占卜手札</button>
+            <button type="button" id="copyReadingBtn" class="btn-secondary">📋 複製完整解析</button>
+            <button type="button" id="resetBtn" class="btn-primary">開啟新占卜</button>
           </div>
         </div>
       </section>
@@ -908,6 +1033,7 @@
     <!-- VIEW 2: 78 CARD GALLERY -->
     <main id="galleryView" class="hidden">
       <div class="panel">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
         <div class="gallery-controls">
           <div class="filter-pills">
             <button type="button" class="filter-pill active" data-suit="all">全部 (78)</button>
@@ -923,12 +1049,27 @@
       </div>
     </main>
 
+    <!-- VIEW 3: JOURNAL -->
+    <main id="journalView" class="hidden">
+      <div class="panel">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.4rem;">
+          <div>
+            <h2 style="color:var(--gold-bright);">📖 個人占卜手札</h2>
+            <p style="color:var(--text-muted); font-size:0.88rem;">記錄每次與塔羅的對話，事後回顧應驗與內在成長（儲存於本機瀏覽器）</p>
+          </div>
+          <button type="button" class="btn-secondary" id="clearJournalBtn" style="padding:0.4rem 1rem; font-size:0.84rem;">清空紀錄</button>
+        </div>
+        <div id="journalList"></div>
+      </div>
+    </main>
+
     <footer>
-      古卷偉特塔羅室｜採用經典 1909 年 Rider-Waite-Smith 公版牌面圖像（78 張完整收錄）
+      聖殿古卷塔羅室｜採用 1909 年 Rider-Waite-Smith 經典公版圖庫（78 張完整收錄）・僅供心靈探索與自我覺察
     </footer>
   </div>
 
-  <!-- MODAL FOR GALLERY CARD DETAIL -->
+  <!-- MODAL -->
   <div id="cardModal" class="modal-backdrop hidden">
     <div class="modal-content">
       <button type="button" class="modal-close" id="modalClose">&times;</button>
@@ -936,224 +1077,384 @@
         <div class="card-frame-mat" id="modalImgBox"></div>
       </div>
       <div class="modal-info">
-        <h3 id="modalTitle"></h3>
-        <div class="modal-meta" id="modalMeta"></div>
+        <h3 id="modalTitle" style="color:var(--gold-bright); font-size:1.45rem;"></h3>
+        <div id="modalMeta" style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1rem;"></div>
         <div class="modal-block">
-          <h4 style="color: var(--upright);">▲ 正位解析</h4>
-          <p id="modalUpKey" style="color: var(--gold); font-size: 0.88rem; margin-bottom: 0.35rem;"></p>
-          <p id="modalUpText" style="font-size: 0.95rem;"></p>
+          <h4 style="color:var(--upright); margin-bottom:0.3rem;">▲ 正位解析</h4>
+          <p id="modalUpKey" style="color:var(--gold); font-size:0.86rem; margin-bottom:0.3rem;"></p>
+          <p id="modalUpText" style="font-size:0.94rem;"></p>
         </div>
-        <div class="modal-block" style="border-left-color: var(--reversed);">
-          <h4 style="color: var(--reversed);">▼ 逆位解析</h4>
-          <p id="modalRevKey" style="color: var(--gold); font-size: 0.88rem; margin-bottom: 0.35rem;"></p>
-          <p id="modalRevText" style="font-size: 0.95rem;"></p>
+        <div class="modal-block" style="border-left-color:var(--reversed);">
+          <h4 style="color:var(--reversed); margin-bottom:0.3rem;">▼ 逆位解析</h4>
+          <p id="modalRevKey" style="color:var(--gold); font-size:0.86rem; margin-bottom:0.3rem;"></p>
+          <p id="modalRevText" style="font-size:0.94rem;"></p>
         </div>
       </div>
     </div>
   </div>
 
+  <div id="toast" class="toast"></div>
+
   <script>
     const IMG_BASE = "https://raw.githubusercontent.com/seven102161/elaine-tarot-cards/main/cards/";
 
-    // Complete 78-Card Rider-Waite Deck in Traditional Chinese
-    const TAROT_DECK = [
-      // === MAJOR ARCANA (22) ===
-      { code: "ar00", suit: "major", suitName: "大阿爾克那・風", name: "0 愚者", en: "THE FOOL", kUp: "新開始、純真、自由、冒險、直覺", kRev: "魯莽、輕率、逃避責任、猶豫不決", up: "一段嶄新且充滿無限可能的旅程正要展開。放下過往的顧慮與框架，帶著好奇心與信任勇敢邁出第一步。", rev: "提醒你在做決定前需更謹慎評估現實風險，避免一時衝動，或檢視自己是否因恐懼而停滯不前。" },
-      { code: "ar01", suit: "major", suitName: "大阿爾克那・水星", name: "I 魔術師", en: "THE MAGICIAN", kUp: "創造力、顯化、行動力、資源整合", kRev: "才能受阻、空談、自我懷疑、欺瞞", up: "你已掌握實現目標所需的一切工具與能力。現在是將想法化為實際行動、主動創造局面的最佳時機。", rev: "能量分散或缺乏明確計畫，留意自己是否流於空想，或防範周遭出現言行不一的資訊。" },
-      { code: "ar02", suit: "major", suitName: "大阿爾克那・月亮", name: "II 女祭司", en: "THE HIGH PRIESTESS", kUp: "直覺、內在智慧、神秘、靜觀其變", kRev: "忽略內心聲音、表面化、情緒不安", up: "答案隱藏在靜默之中。暫時退後一步冷靜觀察，相信你的第六感與潛意識傳來的訊息，不必急於表態。", rev: "過度依賴理性分析或外界雜音，反而遮蔽了真實的感受。讓內心安靜下來，秘密或真相即將浮現。" },
-      { code: "ar03", suit: "major", suitName: "大阿爾克那・金星", name: "III 皇后", en: "THE EMPRESS", kUp: "豐盛、愛與美、滋養、孕育成果", kRev: "過度依賴、創意枯竭、忽略自我照顧", up: "象徵富足、感官愉悅與生命力的綻放。無論是感情、創作或物質生活，都將迎來溫暖而豐碩的回報。", rev: "付出與收穫失衡，可能因為過度操心他人而耗損自己。適時回歸自然、寵愛自己以恢復能量。" },
-      { code: "ar04", suit: "major", suitName: "大阿爾克那・牡羊", name: "IV 皇帝", en: "THE EMPEROR", kUp: "權威、秩序、穩定結構、責任感", kRev: "控制慾過強、固執、缺乏彈性或紀律", up: "需要以理性、規則與堅定的意志來建立秩序。展現領導力與責任擔當，穩健規劃將帶來長遠保障。", rev: "過於強硬或執著掌控全局容易引發衝突，也可能是目前缺乏明確計畫而感到無力。" },
-      { code: "ar05", suit: "major", suitName: "大阿爾克那・金牛", name: "V 教皇", en: "THE HIEROPHANT", kUp: "傳統、導師指引、學習、誠信制度", kRev: "打破常規、獨立思考、思想僵化", up: "遵循正統方法、向經驗豐富的導師請益，或融入可靠的團體與制度，能為你帶來穩定的支持與智慧。", rev: "既有的規則或他人意見已不再適合現狀，需要鼓起勇氣跳脫傳統框架，走出屬於自己的路。" },
-      { code: "ar06", suit: "major", suitName: "大阿爾克那・雙子", name: "VI 戀人", en: "THE LOVERS", kUp: "真愛連結、和諧、價值觀選擇", kRev: "關係失衡、猶豫不決、立場衝突", up: "代表深厚的情感共鳴與契合，也象徵面臨重要的人生抉擇。跟隨內心最真誠的價值觀做決定，將帶來和諧。", rev: "合作或親密關係出現溝通隔閡，或者你在兩個選項之間搖擺不定，需要誠實面對內心。" },
-      { code: "ar07", suit: "major", suitName: "大阿爾克那・巨蟹", name: "VII 戰車", en: "THE CHARIOT", kUp: "勝利、突破、意志力、快速前進", kRev: "失去方向、急躁失控、進度受阻", up: "憑藉專注與強大的自我掌控力，你正順利克服阻礙朝目標邁進。保持決心，勝利就在前方。", rev: "強行推進容易讓局勢失控或耗盡心力。建議暫緩腳步重新校準方向，避免因衝動而出錯。" },
-      { code: "ar08", suit: "major", suitName: "大阿爾克那・獅子", name: "VIII 力量", en: "STRENGTH", kUp: "柔中帶剛、勇氣、包容、內在堅韌", kRev: "自我懷疑、缺乏耐心、精力耗竭", up: "真正的力量源自內在的平靜與慈悲。以溫柔而堅定的態度面對挑戰，你將能化解看似棘手的困難。", rev: "近期的壓力讓你感到疲憊或動搖信心。先接納自己的脆弱並好好休養，重新找回內在勇氣。" },
-      { code: "ar09", suit: "major", suitName: "大阿爾克那・處女", name: "IX 隱士", en: "THE HERMIT", kUp: "內省、獨處沉澱、追尋真理、明燈", kRev: "孤立封閉、逃避人群、過度鑽牛角尖", up: "適合暫時遠離塵囂、靜心整理思緒的時期。透過向內探索，你會看清問題的本質並找到智慧答案。", rev: "過度的孤獨與封閉反而加深焦慮。適時向信任的朋友傾訴交流，能幫你打破思維死角。" },
-      { code: "ar10", suit: "major", suitName: "大阿爾克那・木星", name: "X 命運之輪", en: "WHEEL OF FORTUNE", kUp: "轉折、好運降臨、週期變化、契機", kRev: "突發變故、抗拒改變、時機尚未成熟", up: "命運的轉折點已經到來，順應時勢與變化將為你帶來意想不到的好運與新機會，保持開放心態迎接。", rev: "面對突如其來的波動不必過度抗拒。低潮只是週期的一部分，從重複的模式中學習，靜待轉機。" },
-      { code: "ar11", suit: "major", suitName: "大阿爾克那・天秤", name: "XI 正義", en: "JUSTICE", kUp: "公平、因果回報、客觀理性、契約", kRev: "失衡、偏見、逃避責任、不公待遇", up: "所有的付出都將得到客觀且公平的結果。保持誠實、權衡利弊，適合處理合約、法律或重要決策。", rev: "局面可能存在偏頗或資訊不對等，也提醒你反躬自省是否逃避了應承擔的責任。" },
-      { code: "ar12", suit: "major", suitName: "大阿爾克那・海王", name: "XII 倒吊人", en: "THE HANGED MAN", kUp: "換位思考、暫停等待、頓悟、捨得", kRev: "無謂犧牲、停滯拖延、固執己見", up: "眼前的停滯其實是為了讓你徹底轉換視角。放下急於求成的執念，退一步看清全局，將會有所領悟。", rev: "你可能正陷入無意義的消耗或委屈求全之中。是時候停止無止境的等待，主動改變現狀。" },
-      { code: "ar13", suit: "major", suitName: "大阿爾克那・天蠍", name: "XIII 死神", en: "DEATH", kUp: "徹底轉化、結束舊局、重生、告別", kRev: "抗拒改變、執著過去、停滯不前", up: "舊的階段已經完成使命，勇敢告別不再適合你的人事物，才能為全新的生命能量清出空間。", rev: "緊抓著已失去活力的過去不放，只會延緩新生的到來。承認改變的必要性，放手即是解脫。" },
-      { code: "ar14", suit: "major", suitName: "大阿爾克那・射手", name: "XIV 節制", en: "TEMPERANCE", kUp: "平衡調和、療癒、耐心、中庸之道", kRev: "失衡、極端情緒、溝通協調困難", up: "不同立場與元素正逐漸融合成和諧的狀態。保持耐心與溫和的節奏，身心與事務都將獲得療癒與穩定。", rev: "生活或情緒偏向極端，例如過度勞累或缺乏耐性。需要重新調整步伐，找回內外平衡。" },
-      { code: "ar15", suit: "major", suitName: "大阿爾克那・摩羯", name: "XV 惡魔", en: "THE DEVIL", kUp: "慾望執念、物質誘惑、關係束縛", kRev: "覺醒掙脫、看清真相、重獲自由", up: "提醒你檢視是否受困於過度執著、不良習慣或依賴關係。其實鎖住你的枷鎖，往往來自內心的渴望。", rev: "你開始意識到不健康的束縛並準備掙脫。這是重拾自主權與心理自由的重要轉折。" },
-      { code: "ar16", suit: "major", suitName: "大阿爾克那・火星", name: "XVI 高塔", en: "THE TOWER", kUp: "突發巨變、打破假象、震撼覺醒", kRev: "延遲崩解、害怕改變、小幅震盪", up: "建立在脆弱或虛假基礎上的事物將被突如其來的真相打破。雖然震撼，卻是重建真實生活的必要契機。", rev: "危機正在醞釀但你試圖維持表面和平。與其被動等待衝擊，不如主動進行調整與修正。" },
-      { code: "ar17", suit: "major", suitName: "大阿爾克那・水瓶", name: "XVII 星星", en: "THE STAR", kUp: "希望、靈感湧現、心靈療癒、願景", kRev: "暫時失望、失去信心、靈感枯竭", up: "風雨過後最明亮的指引。保持信念與樂觀，你的理想正在宇宙祝福下逐步靠近，迎來平靜與希望。", rev: "近期的挫折讓你對未來感到有些疲倦與悲觀。給自己一點時間修復心靈，希望從未遠離。" },
-      { code: "ar18", suit: "major", suitName: "大阿爾克那・雙魚", name: "XVIII 月亮", en: "THE MOON", kUp: "迷霧未知、潛意識、夢境、不安", kRev: "迷霧漸散、真相浮現、克服恐懼", up: "目前資訊仍不明朗，容易受到表面假象或內心恐懼的干擾。暫緩重大決定，細心留意直覺與細節。", rev: "原本令人困惑的謎團或焦慮正在慢慢消散，隱藏的事實即將明朗，逐步看清前方道路。" },
-      { code: "ar19", suit: "major", suitName: "大阿爾克那・太陽", name: "XIX 太陽", en: "THE SUN", kUp: "成功喜悅、光明清晰、活力、坦誠", kRev: "過度樂觀、短暫陰霾、延遲的成功", up: "極為正向且充滿熱力的牌！所有陰霾都將消散，迎來清晰、成就與真誠的快樂，大膽展現自我吧。", rev: "大方向依舊樂觀，但可能因細節疏忽或過度自信而使成果略打折扣，保持踏實即可撥雲見日。" },
-      { code: "ar20", suit: "major", suitName: "大阿爾克那・冥王", name: "XX 審判", en: "JUDGEMENT", kUp: "覺醒召喚、重要評估、寬恕與重生", kRev: "自我懷疑、逃避面對、錯失良機", up: "過去的努力與經驗迎來關鍵的總結與昇華。聽從內心真實的召喚、寬恕過往，準備邁入全新層次。", rev: "過度的自責或猶豫不決，可能讓你錯過眼前的升級機會。放下懊悔，勇敢做出回應。" },
-      { code: "ar21", suit: "major", suitName: "大阿爾克那・土星", name: "XXI 世界", en: "THE WORLD", kUp: "圓滿完成、最高成就、和諧、新循環", kRev: "差臨門一腳、尚未收尾、延遲達成", up: "一段重要旅程迎來圓滿的收官與豐碩成就！你已整合了所有學習，可喜可賀，並準備開啟更寬廣的循環。", rev: "距離最終圓滿只剩最後一步，可能還有遺留的細節或心理課題需要完成，切勿半途而廢。" },
-
-      // === WANDS (14) ===
-      { code: "waac", suit: "wands", suitName: "權杖・火元素", name: "權杖王牌", en: "ACE OF WANDS", kUp: "熱情火花、新計畫、靈感爆發、行動", kRev: "動力不足、計畫延誤、方向不明", up: "一股強烈的靈感與行動熱情正在點燃！非常適合開展新事業、新計畫或大膽追求心中熱愛的事物。", rev: "內心雖有想法但缺乏落實的動力，或計畫因時機未熟而受阻，建議先釐清核心目標。" },
-      { code: "wa02", suit: "wands", suitName: "權杖・火元素", name: "權杖二", en: "TWO OF WANDS", kUp: "遠見規劃、探索可能、格局拓展", kRev: "害怕未知、計畫受限、原地踏步", up: "你已擁有初步基礎，正站在高處眺望更遠的版圖。適合制定長遠策略，勇敢踏出跨領域的一步。", rev: "對離開舒適圈感到猶豫，或是過於執著細節而忽略了大局規劃。" },
-      { code: "wa03", suit: "wands", suitName: "權杖・火元素", name: "權杖三", en: "THREE OF WANDS", kUp: "拓展合作、等待成果、遠方機會", kRev: "合作延遲、期望落空、視野受限", up: "前期的努力已開始向外延伸，適合跨界合作、貿易旅行或擴展市場，好消息正從遠方傳來。", rev: "外務或合作進度不如預期順暢，需要重新檢視策略並多保留一點緩衝時間。" },
-      { code: "wa04", suit: "wands", suitName: "權杖・火元素", name: "權杖四", en: "FOUR OF WANDS", kUp: "歡慶穩固、階段成果、歸屬感、和諧", kRev: "短暫不安、慶祝推遲、關係小磨擦", up: "象徵階段性的圓滿與值得慶祝的喜悅！家庭和諧、團隊融洽，或迎來喬遷、婚慶與穩固的合作關係。", rev: "雖然大局穩定，但內心對歸屬感仍有些許不安，或籌備過程出現瑣碎的小狀況。" },
-      { code: "wa05", suit: "wands", suitName: "權杖・火元素", name: "權杖五", en: "FIVE OF WANDS", kUp: "良性競爭、意見分歧、活力切磋", kRev: "逃避衝突、內耗混亂、矛盾逐漸化解", up: "周遭充滿不同的聲音與競爭壓力。將這股摩擦視為激發成長的切磋，保持風度便能脫穎而出。", rev: "可能正試圖避開紛爭，或陷入無意義的內耗；適時整理混亂的溝通，秩序將會恢復。" },
-      { code: "wa06", suit: "wands", suitName: "權杖・火元素", name: "權杖六", en: "SIX OF WANDS", kUp: "勝利凱旋、公開肯定、自信榮耀", kRev: "傲慢自滿、成就被低估、信心動搖", up: "你的努力獲得了眾人的讚賞與肯定！這是一個充滿榮耀與自信的時刻，盡情享受勝利的果實。", rev: "留意別因一時順遂而流於驕傲，或因為過度在意他人評價而感到失落。" },
-      { code: "wa07", suit: "wands", suitName: "權杖・火元素", name: "權杖七", en: "SEVEN OF WANDS", kUp: "堅守立場、勇於捍衛、站穩優勢", kRev: "感到疲憊、退讓妥協、腹背受敵", up: "面對外界的挑戰與質疑，你依然佔據有利位置。只要堅定立場、不輕易退縮，就能守住成果。", rev: "長期防守讓你有些力不從心，思考是否該適度調整戰術或尋求盟友支援。" },
-      { code: "wa08", suit: "wands", suitName: "權杖・火元素", name: "權杖八", en: "EIGHT OF WANDS", kUp: "迅速進展、好消息傳來、行動順暢", kRev: "進度延誤、溝通誤會、過於倉促", up: "阻礙已消除，事情正以極快的速度推進！期待的消息、旅行或專案都將迅速落實，把握當下節奏。", rev: "急於求成反而容易出錯或產生誤會，放慢語速與行動節奏，避免遺漏關鍵細節。" },
-      { code: "wa09", suit: "wands", suitName: "權杖・火元素", name: "權杖九", en: "NINE OF WANDS", kUp: "堅毅防守、最後堅持、歷練後的謹慎", kRev: "防衛過當、身心俱疲、幾乎放棄", up: "雖然經歷過不少考驗與疲憊，但距離終點已不遠。保持警覺與韌性，再堅持一下就能跨過難關。", rev: "過度的戒心讓你無法信任他人，或已經快到負荷極限，務必適時放鬆休息。" },
-      { code: "wa10", suit: "wands", suitName: "權杖・火元素", name: "權杖十", en: "TEN OF WANDS", kUp: "重擔壓力、責任繁重、獨自承擔", kRev: "學會放手、卸下重擔、分工減壓", up: "你扛起了過多的責任與任務，雖然展現了負責的態度，但也壓得自己喘不過氣。試著懂得拒絕或分工。", rev: "意識到無法凡事親力親為，開始釋放不必要的壓力，或是因負荷過重而感到崩潰。" },
-      { code: "wapa", suit: "wands", suitName: "權杖・火元素", name: "權杖侍者", en: "PAGE OF WANDS", kUp: "熱情探索、好消息、新奇點子、學習", kRev: "三分鐘熱度、計畫不周、延遲消息", up: "充滿朝氣與好奇心的新訊息或新契機！適合勇敢嘗試新鮮事物，帶著純粹的熱情展開探索。", rev: "想法很多卻難以持久，或缺乏實際執行步驟，行動前需多一份踏實準備。" },
-      { code: "wakn", suit: "wands", suitName: "權杖・火元素", name: "權杖騎士", en: "KNIGHT OF WANDS", kUp: "果敢行動、冒險精神、衝勁十足", kRev: "魯莽躁進、缺乏耐心、半途而廢", up: "充滿魅力與爆發力的行動派能量！遇到機會就大膽直前，你的熱情與果斷能快速打開局面。", rev: "行動過於急躁或缺乏長遠耐性，小心因脾氣暴躁或考慮不周而引發問題。" },
-      { code: "waqu", suit: "wands", suitName: "權杖・火元素", name: "權杖王后", en: "QUEEN OF WANDS", kUp: "自信魅力、獨立熱情、溫暖領袖", kRev: "嫉妒不安、強勢控制、自信低落", up: "散發著陽光般的自信與迷人風采！你清楚自己的價值，以熱情與真誠吸引貴人與機會自然靠近。", rev: "內在可能缺乏安全感而表現得過於強勢，或暫時失去了原有的熱情與活力。" },
-      { code: "waki", suit: "wands", suitName: "權杖・火元素", name: "權杖國王", en: "KING OF WANDS", kUp: "遠見領袖、果斷格局、創業精神", kRev: "專斷獨行、急躁易怒、期望過高", up: "具備卓越的領導風範與宏大願景。現在適合站在主導位置統合資源，大膽帶領團隊或計畫邁向成功。", rev: "過於固執己見或對人要求過高，試著多傾聽團隊與夥伴的聲音，避免太過強勢。" },
-
-      // === CUPS (14) ===
-      { code: "cuac", suit: "cups", suitName: "聖杯・水元素", name: "聖杯王牌", en: "ACE OF CUPS", kUp: "新戀情、愛與豐沛情感、心靈滋潤", kRev: "壓抑情感、內心空虛、愛意受阻", up: "象徵愛、喜悅與直覺的泉源湧現！無論是新戀情、真摯友誼或創作靈感，都將深深滋養你的心靈。", rev: "可能因為過往受傷而不敢敞開心扉，或情感付出未獲即時回應，先學會溫柔擁抱自己。" },
-      { code: "cu02", suit: "cups", suitName: "聖杯・水元素", name: "聖杯二", en: "TWO OF CUPS", kUp: "心靈契合、平等互愛、愉快合作", kRev: "溝通隔閡、關係失衡、小誤會", up: "兩顆心靈在平等與尊重中相互吸引。代表甜蜜的愛情交流、深厚友誼或彼此信任的夥伴合作。", rev: "關係中可能出現價值觀落差或溝通不順，需要坦誠對話來修復彼此的默契。" },
-      { code: "cu03", suit: "cups", suitName: "聖杯・水元素", name: "聖杯三", en: "THREE OF CUPS", kUp: "聚會歡慶、友誼支持、團隊分享", kRev: "社交疲乏、流言蜚語、過度縱情", up: "與摯友或夥伴共享喜悅的歡樂時光！人際互動熱絡，團體合作順暢，適合舉辦聚會或分享好消息。", rev: "留意社交場合的是非或第三方干擾，也可能感到聚會雖多但內心卻有些疲憊。" },
-      { code: "cu04", suit: "cups", suitName: "聖杯・水元素", name: "聖杯四", en: "FOUR OF CUPS", kUp: "倦怠沉思、忽略眼前機會、冷淡", kRev: "重新振作、把握新機、走出低潮", up: "你可能對現狀感到提不起勁或過度沉浸在個人情緒中，因而忽略了宇宙正悄悄遞到眼前的新機會。", rev: "沉思期即將結束，你準備好打開心門重新與外界互動，並把握眼前的轉機。" },
-      { code: "cu05", suit: "cups", suitName: "聖杯・水元素", name: "聖杯五", en: "FIVE OF CUPS", kUp: "失落哀傷、遺憾過去、忽略所剩", kRev: "走出陰霾、接納現實、重新出發", up: "因失去或遺憾而感到傷心是人之常情，但別忘了轉身看看身後依然完好的兩個聖杯——希望仍在。", rev: "正在從傷痛中慢慢復原，學會原諒過去並把目光重新聚焦於身邊值得珍惜的人事物。" },
-      { code: "cu06", suit: "cups", suitName: "聖杯・水元素", name: "聖杯六", en: "SIX OF CUPS", kUp: "美好回憶、純真善意、舊人重逢", kRev: "沉溺過去、難以長大、向前邁進", up: "充滿溫馨與懷舊氣息。可能與老朋友重逢、回到熟悉的地方，或收到一份來自他人單純真摯的善意。", rev: "過於留戀過去的美好可能會阻礙眼前的成長，是時候帶著祝福迎接全新的當下。" },
-      { code: "cu07", suit: "cups", suitName: "聖杯・水元素", name: "聖杯七", en: "SEVEN OF CUPS", kUp: "選項繁多、美好幻想、容易迷惘", kRev: "看清現實、果斷取捨、回歸務實", up: "眼前出現許多誘人的選項與憧憬，但其中夾雜著不切實際的幻象。先冷靜分辨虛實，再做出選擇。", rev: "從白日夢中清醒過來，開始釐清自己真正想要的是什麼，並採取務實的行動。" },
-      { code: "cu08", suit: "cups", suitName: "聖杯・水元素", name: "聖杯八", en: "EIGHT OF CUPS", kUp: "勇敢離開、追尋更高意義、斷捨離", kRev: "猶豫不捨、害怕離開現狀、回頭", up: "即便表面一切看似安穩，但內心清楚這裡已無法滿足靈魂。你決定轉身離開，尋找更深層的意義。", rev: "明知該放下卻因習慣或恐懼而遲遲不願離開，問問自己真正留戀的是什麼。" },
-      { code: "cu09", suit: "cups", suitName: "聖杯・水元素", name: "聖杯九", en: "NINE OF CUPS", kUp: "願望成真、滿足快樂、享受生活", kRev: "表面滿足、過度放縱、內心空虛", up: "俗稱的「許願牌」！情感與生活上的期待正朝著令人滿意的方向實現，享受當下的富足與成就感。", rev: "外在物質雖豐足，內心卻覺得少了一塊；檢視目標是否真正符合心之所向，避免過度貪圖享樂。" },
-      { code: "cu10", suit: "cups", suitName: "聖杯・水元素", name: "聖杯十", en: "TEN OF CUPS", kUp: "幸福圓滿、家庭和樂、深層歸屬", kRev: "家庭小磨擦、價值觀差異、理想落差", up: "情感的最高圓滿境界！代表深厚的愛、家庭的溫暖支持以及與所愛之人共築的長久幸福與和平。", rev: "家庭或親密關係中有些許溝通待解的細微裂痕，多花時間陪伴傾聽便能修補。" },
-      { code: "cupa", suit: "cups", suitName: "聖杯・水元素", name: "聖杯侍者", en: "PAGE OF CUPS", kUp: "浪漫訊息、藝術靈感、溫柔好意", kRev: "情緒敏感、逃避現實、不成熟的愛", up: "帶著溫柔心意與創意靈感的小信使。可能收到甜蜜的問候、道歉、邀約，或激發出美好的藝術想法。", rev: "情緒容易受到小事波動，或因為害羞與不自信而壓抑了真實的表達。" },
-      { code: "cukn", suit: "cups", suitName: "聖杯・水元素", name: "聖杯騎士", en: "KNIGHT OF CUPS", kUp: "浪漫追求、優雅邀請、追隨心之所向", kRev: "不切實際、情緒化、空頭支票", up: "充滿詩意與浪漫情懷的行動者！代表美好的邀約、真誠的告白，或是跟隨內心理想展開的行動。", rev: "甜言蜜語背後可能缺乏實際承擔，感情或合作上需多觀察對方的真實行動。" },
-      { code: "cuqu", suit: "cups", suitName: "聖杯・水元素", name: "聖杯王后", en: "QUEEN OF CUPS", kUp: "同理心、溫柔直覺、心靈療癒", kRev: "情緒過度泛濫、過度敏感、忽略界線", up: "內心深邃如海，擁有極強的同理心與直覺力。用溫柔與傾聽去包容一切，同時也深受他人信賴。", rev: "容易吸收他人的負面情緒而感到內耗，提醒自己建立健康的情緒界線，先照顧好內心。" },
-      { code: "cuki", suit: "cups", suitName: "聖杯・水元素", name: "聖杯國王", en: "KING OF CUPS", kUp: "情緒成熟、沉穩包容、智慧調解", kRev: "情緒壓抑、冷漠疏離、逃避感受", up: "即便身處波濤洶湧之中依然保持內心平靜。代表成熟穩重的情感態度、良好的危機處理與慈悲的智慧。", rev: "習慣把真實情緒深藏心底或表現得過於冷淡，試著信任身邊的人並適度表達感受。" },
-
-      // === SWORDS (14) ===
-      { code: "swac", suit: "swords", suitName: "寶劍・風元素", name: "寶劍王牌", en: "ACE OF SWORDS", kUp: "思緒清晰、突破真相、果斷決策", kRev: "思維混亂、溝通障礙、猶豫錯誤", up: "一道劃破迷霧的智慧之光！象徵思路清晰、看穿問題核心，適合做出果斷的決定或開啟理性溝通。", rev: "想法雜亂無章或被片面資訊誤導，目前不適合倉促下定論，先釐清事實真相。" },
-      { code: "sw02", suit: "swords", suitName: "寶劍・風元素", name: "寶劍二", en: "TWO OF SWORDS", kUp: "僵局難決、逃避選擇、理性壓抑情感", kRev: "打破僵局、面對現實、做出抉擇", up: "面臨兩難選擇而刻意蒙上雙眼維持表面平衡。逃避無法解決問題，終究需要睜開眼面對現實。", rev: "內心的掙扎即將結束，雖然看清真相或許有些不易，但卻能讓你真正走出僵局。" },
-      { code: "sw03", suit: "swords", suitName: "寶劍・風元素", name: "寶劍三", en: "THREE OF SWORDS", kUp: "心痛傷感、真相刺痛、言語傷害", kRev: "療傷釋懷、放下痛苦、原諒過去", up: "一段令人心碎的經歷、失落或刺耳的真相。允許自己流淚並面對這份痛楚，這是心靈淨化的過程。", rev: "最痛苦的時刻已經過去，開始接受現實並逐步從傷痛中走出來，迎向療癒。" },
-      { code: "sw04", suit: "swords", suitName: "寶劍・風元素", name: "寶劍四", en: "FOUR OF SWORDS", kUp: "充分休息、靜養充電、暫停思考", kRev: "過度勞累、結束休養、準備復出", up: "經歷一番奔波與思慮後，現在最需要的是徹底的休息與安靜。讓大腦與身體好好充電，切勿勉強。", rev: "休養生息已告一段落，是時候整理心情重新投入生活；或提醒你別再忽略身體發出的疲勞警訊。" },
-      { code: "sw05", suit: "swords", suitName: "寶劍・風元素", name: "寶劍五", en: "FIVE OF SWORDS", kUp: "兩敗俱傷的勝利、衝突、自私算計", kRev: "放下爭執、尋求和解、止損離場", up: "即使贏了口舌之爭，卻可能失去更珍貴的信任與關係。審視眼前的爭執是否真的值得你付出代價。", rev: "願意放下無謂的面子與對立，選擇止損或進行理性的善後溝通。" },
-      { code: "sw06", suit: "swords", suitName: "寶劍・風元素", name: "寶劍六", en: "SIX OF SWORDS", kUp: "過渡平靜、離開混亂、遷移成長", kRev: "抗拒移動、過去包袱未清、進度緩慢", up: "正帶著過往的經驗緩緩駛離風浪，朝向更平靜安穩的彼岸前進。雖然有些許不捨，但局勢正逐漸好轉。", rev: "仍被未解決的舊問題拖住腳步，試著卸下心理包袱，才能順利邁入下一階段。" },
-      { code: "sw07", suit: "swords", suitName: "寶劍・風元素", name: "寶劍七", en: "SEVEN OF SWORDS", kUp: "策略謀劃、暗中行事、留意隱瞞", kRev: "秘密揭露、良心發現、改變策略", up: "需要運用機智與靈活策略應對局勢；同時也提醒你留意周遭是否有人有所隱瞞，重要細節多加查證。", rev: "隱藏的事情再也瞞不住，或是決定放棄迂迴的做法，選擇坦蕩直接地面對問題。" },
-      { code: "sw08", suit: "swords", suitName: "寶劍・風元素", name: "寶劍八", en: "EIGHT OF SWORDS", kUp: "自我設限、無助困頓、恐懼束縛", kRev: "看清出路、掙脫焦慮、重獲自信", up: "感覺被困在進退兩難的處境中，但其實綁住你的多半是內心的恐懼與負面假設，只要跨出一步便能解套。", rev: "開始拿掉遮蔽雙眼的布條，意識到自己其實擁有改變現狀的力量與選擇權。" },
-      { code: "sw09", suit: "swords", suitName: "寶劍・風元素", name: "寶劍九", en: "NINE OF SWORDS", kUp: "深夜焦慮、失眠擔憂、過度腦補", kRev: "焦慮緩解、面對現實、尋求傾訴", up: "腦海中不斷反覆放大尚未發生的擔憂，導致壓力與失眠。把恐懼寫下來或找人聊聊，你會發現事情沒那麼糟。", rev: "最煎熬的焦慮感開始退潮，逐漸從內耗的噩夢中醒來，尋回踏實的應對方式。" },
-      { code: "sw10", suit: "swords", suitName: "寶劍・風元素", name: "寶劍十", en: "TEN OF SWORDS", kUp: "徹底結束、觸底反彈、黎明將至", kRev: "熬過低谷、恢復元氣、拒絕再受傷", up: "代表一個艱難局面已經走到徹底的終點，情況不會再更壞了。遠方的曙光已經升起，準備迎接新生。", rev: "最黑暗的階段已經過去，身心正慢慢復原並從慘痛教訓中站起來。" },
-      { code: "swpa", suit: "swords", suitName: "寶劍・風元素", name: "寶劍侍者", en: "PAGE OF SWORDS", kUp: "敏銳觀察、求知慾、直率消息", kRev: "言語尖銳、流言八卦、草率發言", up: "思維敏捷且充滿好奇心，適合蒐集資料、學習新技能或保持警覺觀察局勢變化。", rev: "說話容易不經思考而傷人，或是收到不夠準確的片面消息，記得查證再做反應。" },
-      { code: "swkn", suit: "swords", suitName: "寶劍・風元素", name: "寶劍騎士", en: "KNIGHT OF SWORDS", kUp: "雷厲風行、直奔目標、辯才無礙", kRev: "過於衝動、尖酸好鬥、缺乏考量", up: "以極快的速度與犀利的邏輯直擊問題核心！適合快刀斬亂麻地推進任務，但別忘了顧及他人感受。", rev: "行動與言詞過於激烈衝動，容易在無意間樹敵或因思考不周而撞牆。" },
-      { code: "swqu", suit: "swords", suitName: "寶劍・風元素", name: "寶劍王后", en: "QUEEN OF SWORDS", kUp: "獨立冷靜、清晰界線、客觀洞察", kRev: "過於冷酷、刻薄批判、心防深重", up: "歷練過後展現出的優雅與理性。你能夠不受情緒左右、直指核心地判斷局勢，並堅定守護個人原則。", rev: "因過往傷痛而築起高牆，表現得過於嚴厲或疏離，適度展現一點柔軟會讓溝通更順利。" },
-      { code: "swki", suit: "swords", suitName: "寶劍・風元素", name: "寶劍國王", en: "KING OF SWORDS", kUp: "公正權威、高超智慧、理性分析", kRev: "濫用權威、冷漠算計、剛愎自用", up: "代表極高的專業知識、清晰的判斷力與公正無私的態度。適合諮詢法律、財務或策略型專家的建議。", rev: "過度冷酷的理智可能顯得不近人情，小心別讓知識或立場變成壓迫他人的工具。" },
-
-      // === PENTACLES (14) ===
-      { code: "peac", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣王牌", en: "ACE OF PENTACLES", kUp: "財運機會、物質豐盛、務實起點", kRev: "錯失良機、財務規劃不足、延遲獲利", up: "宇宙送來一份實實在在的物質祝福！可能是加薪、投資機會、健康好轉或一個穩定長久的新事業起點。", rev: "機會出現但根基尚不穩固，投資或花費前務必做好預算評估，避免盲目投入。" },
-      { code: "pe02", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣二", en: "TWO OF PENTACLES", kUp: "靈活平衡、多工處理、財務週轉", kRev: "分身乏術、入不敷出、手忙腳亂", up: "同時兼顧多項任務或收支之間保持著巧妙的平衡。只要維持彈性與好心態，就能輕鬆應對變化。", rev: "同時處理太多事情讓你感到吃力，財務或時間管理出現漏洞，需要立刻排定優先順序。" },
-      { code: "pe03", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣三", en: "THREE OF PENTACLES", kUp: "團隊合作、專業打磨、品質受肯定", kRev: "配合不順、缺乏專業、敷衍了事", up: "透過與專業夥伴的良好分工與持續精進技藝，你的作品或工作表現將獲得高度認可與實質回報。", rev: "團隊之間缺乏共識，或對細節不夠用心，需要重新對齊目標並提升執行品質。" },
-      { code: "pe04", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣四", en: "FOUR OF PENTACLES", kUp: "穩健守財、安全感、保守謹慎", kRev: "過度吝嗇、恐懼失去、開始適度消費", up: "目前財務與資源處於穩固狀態，懂得積蓄與保護既有成果；但也要留意別因為太過保守而錯失成長。", rev: "太過執著於金錢或控制權反而帶來壓力，或者決定鬆開緊握的雙手，讓資源健康流動。" },
-      { code: "pe05", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣五", en: "FIVE OF PENTACLES", kUp: "財務吃緊、感到孤立、忽略身邊援助", kRev: "度過難關、找到協助、財務漸好轉", up: "可能正面臨物質壓力、健康不適或心靈上的孤單感。抬起頭來，其實溫暖的幫助就在不遠處等著你。", rev: "艱難的時期正在逐步好轉，你找到了解決財務或生活困境的方法，重新找回安全感。" },
-      { code: "pe06", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣六", en: "SIX OF PENTACLES", kUp: "慷慨分享、互惠互利、獲得資助", kRev: "付出失衡、附帶條件的幫助、債負", up: "資源正處於良性流動之中！無論是獲得他人的幫助、獎金，或主動分享資源給需要的人，皆能帶來福報。", rev: "關係或金錢往來中出現不對等，留意那些看似好意卻帶有隱藏條件的交換。" },
-      { code: "pe07", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣七", en: "SEVEN OF PENTACLES", kUp: "耐心耕耘、檢視成果、長期投資", kRev: "缺乏耐性、收穫不如預期、調整方向", up: "你已辛勤播種並付出許多努力，現在適合停下來評估進度。果實正在慢慢成熟，保持耐心靜待收成。", rev: "感覺投入與回報不成正比而感到氣餒，檢視目前的投入方向是否需要適時調整。" },
-      { code: "pe08", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣八", en: "EIGHT OF PENTACLES", kUp: "專注匠心、精進技能、踏實工作", kRev: "枯燥乏味、敷衍工作、追求捷徑", up: "一步一腳印地打磨專業實力！你的專注、耐心與對細節的堅持，將會打造出極具價值的成果。", rev: "對重複性的工作感到疲乏，或試圖投機取巧，提醒自己找回對專業的熱忱與標準。" },
-      { code: "pe09", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣九", en: "NINE OF PENTACLES", kUp: "經濟獨立、優雅豐足、自我成就", kRev: "過度揮霍、依賴他人、感到寂寞", up: "透過自己的努力獲得了豐厚的物質回報與自由！享受高雅舒適的生活品質，為獨立自信的自己感到驕傲。", rev: "留意衝動消費或財務依賴的問題，同時確認外在的成功是否也帶來了內心的滿足。" },
-      { code: "pe10", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣十", en: "TEN OF PENTACLES", kUp: "家族繁榮、長遠基業、財富傳承", kRev: "家庭財務糾紛、傳統壓力、基礎動搖", up: "物質與家庭生活的最高豐盛！代表穩固的家業、長遠的財務保障、家族的祝福與世代相傳的智慧。", rev: "可能因家族觀念差異或遺產財務問題產生摩擦，妥善溝通並為自己建立穩固的基礎。" },
-      { code: "pepa", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣侍者", en: "PAGE OF PENTACLES", kUp: "務實學習、財務好消息、專注規劃", kRev: "缺乏執行力、好高騖遠、拖延怠惰", up: "非常適合學習實用技能、開啟理財規劃或收到工作錄取與獎學金等踏實的好消息。", rev: "雖有目標卻遲遲未見實際行動，或因為分心而忽略了腳踏實地的準備。" },
-      { code: "pekn", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣騎士", en: "KNIGHT OF PENTACLES", kUp: "穩健可靠、按部就班、堅持到底", kRev: "墨守成規、固執無趣、進度過慢", up: "雖然步調不快，但每一步都走得極其紮實可靠！你的誠信、耐心與責任感最終會帶來最穩妥的成功。", rev: "過度保守僵化容易錯失新變化，偶爾也需要注入一點靈活與突破常規的勇氣。" },
-      { code: "pequ", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣王后", en: "QUEEN OF PENTACLES", kUp: "務實溫柔、善於理財、照料生活", kRev: "過度操勞、忽略自我、過度看重物質", up: "兼具實務能力與溫暖母性光輝，能把工作、家庭與財務打理得井井有條，同時帶來令人安心的踏實感。", rev: "忙著照顧身邊所有人的生活起居，卻忘了留時間寵愛自己，或過度擔憂物質安全感。" },
-      { code: "peki", suit: "pentacles", suitName: "錢幣・土元素", name: "錢幣國王", en: "KING OF PENTACLES", kUp: "事業有成、穩重富足、商業智慧", kRev: "貪婪固執、過度重視金錢、控制慾", up: "代表成熟穩健的成功典範！你在事業或財務管理上展現出極佳的判斷力與可靠性，財富與地位穩固成長。", rev: "小心變得過於市儈或固執己見，別讓對物質的執著影響了人際間的真誠溫度。" }
-    ];
-
-    const SPREAD_CONFIG = {
-      daily: { count: 1, labels: ["當下核心指引"] },
-      time: { count: 3, labels: ["過去・成因", "現在・處境", "未來・發展"] },
-      love: { count: 3, labels: ["你的真實狀態", "對方的心意", "關係未來走向"] },
-      pentagram: { count: 5, labels: ["目前現況", "核心阻礙", "潛意識影響", "最佳行動建議", "最終可能結果"] }
+    // Element Mapping for Major Arcana
+    const MAJOR_ELEM = {
+      ar00:"air", ar01:"air", ar02:"water", ar03:"earth", ar04:"fire",
+      ar05:"earth", ar06:"air", ar07:"water", ar08:"fire", ar09:"earth",
+      ar10:"fire", ar11:"air", ar12:"water", ar13:"water", ar14:"fire",
+      ar15:"earth", ar16:"fire", ar17:"air", ar18:"water", ar19:"fire",
+      ar20:"fire", ar21:"earth"
     };
 
-    // App State
-    let deckMode = "full"; // 'full' or 'major'
+    // Complete 78-Card Rider-Waite Deck in Traditional Chinese
+    const TAROT_DECK = [
+      { code:"ar00", suit:"major", suitName:"大阿爾克那・風", name:"0 愚者", en:"THE FOOL", kUp:"新開始、純真、自由、冒險、直覺", kRev:"魯莽、輕率、逃避責任、猶豫不決", up:"一段嶄新且充滿無限可能的旅程正要展開。放下過往的顧慮與框架，帶著好奇心與信任勇敢邁出第一步。", rev:"提醒你在做決定前需更謹慎評估現實風險，避免一時衝動，或檢視自己是否因恐懼而停滯不前。" },
+      { code:"ar01", suit:"major", suitName:"大阿爾克那・風", name:"I 魔術師", en:"THE MAGICIAN", kUp:"創造力、顯化、行動力、資源整合", kRev:"才能受阻、空談、自我懷疑、欺瞞", up:"你已掌握實現目標所需的一切工具與能力。現在是將想法化為實際行動、主動創造局面的最佳時機。", rev:"能量分散或缺乏明確計畫，留意自己是否流於空想，或防範周遭出現言行不一的資訊。" },
+      { code:"ar02", suit:"major", suitName:"大阿爾克那・水", name:"II 女祭司", en:"THE HIGH PRIESTESS", kUp:"直覺、內在智慧、神秘、靜觀其變", kRev:"忽略內心聲音、表面化、情緒不安", up:"答案隱藏在靜默之中。暫時退後一步冷靜觀察，相信你的第六感與潛意識傳來的訊息，不必急於表態。", rev:"過度依賴理性分析或外界雜音，反而遮蔽了真實的感受。讓內心安靜下來，秘密或真相即將浮現。" },
+      { code:"ar03", suit:"major", suitName:"大阿爾克那・土", name:"III 皇后", en:"THE EMPRESS", kUp:"豐盛、愛與美、滋養、孕育成果", kRev:"過度依賴、創意枯竭、忽略自我照顧", up:"象徵富足、感官愉悅與生命力的綻放。無論是感情、創作或物質生活，都將迎來溫暖而豐碩的回報。", rev:"付出與收穫失衡，可能因為過度操心他人而耗損自己。適時回歸自然、寵愛自己以恢復能量。" },
+      { code:"ar04", suit:"major", suitName:"大阿爾克那・火", name:"IV 皇帝", en:"THE EMPEROR", kUp:"權威、秩序、穩定結構、責任感", kRev:"控制慾過強、固執、缺乏彈性或紀律", up:"需要以理性、規則與堅定的意志來建立秩序。展現領導力與責任擔當，穩健規劃將帶來長遠保障。", rev:"過於強硬或執著掌控全局容易引發衝突，也可能是目前缺乏明確計畫而感到無力。" },
+      { code:"ar05", suit:"major", suitName:"大阿爾克那・土", name:"V 教皇", en:"THE HIEROPHANT", kUp:"傳統、導師指引、學習、誠信制度", kRev:"打破常規、獨立思考、思想僵化", up:"遵循正統方法、向經驗豐富的導師請益，或融入可靠的團體與制度，能為你帶來穩定的支持與智慧。", rev:"既有的規則或他人意見已不再適合現狀，需要鼓起勇氣跳脫傳統框架，走出屬於自己的路。" },
+      { code:"ar06", suit:"major", suitName:"大阿爾克那・風", name:"VI 戀人", en:"THE LOVERS", kUp:"真愛連結、和諧、價值觀選擇", kRev:"關係失衡、猶豫不決、立場衝突", up:"代表深厚的情感共鳴與契合，也象徵面臨重要的人生抉擇。跟隨內心最真誠的價值觀做決定，將帶來和諧。", rev:"合作或親密關係出現溝通隔閡，或者你在兩個選項之間搖擺不定，需要誠實面對內心。" },
+      { code:"ar07", suit:"major", suitName:"大阿爾克那・水", name:"VII 戰車", en:"THE CHARIOT", kUp:"勝利、突破、意志力、快速前進", kRev:"失去方向、急躁失控、進度受阻", up:"憑藉專注與強大的自我掌控力，你正順利克服阻礙朝目標邁進。保持決心，勝利就在前方。", rev:"強行推進容易讓局勢失控或耗盡心力。建議暫緩腳步重新校準方向，避免因衝動而出錯。" },
+      { code:"ar08", suit:"major", suitName:"大阿爾克那・火", name:"VIII 力量", en:"STRENGTH", kUp:"柔中帶剛、勇氣、包容、內在堅韌", kRev:"自我懷疑、缺乏耐心、精力耗竭", up:"真正的力量源自內在的平靜與慈悲。以溫柔而堅定的態度面對挑戰，你將能化解看似棘手的困難。", rev:"近期的壓力讓你感到疲憊或動搖信心。先接納自己的脆弱並好好休養，重新找回內在勇氣。" },
+      { code:"ar09", suit:"major", suitName:"大阿爾克那・土", name:"IX 隱士", en:"THE HERMIT", kUp:"內省、獨處沉澱、追尋真理、明燈", kRev:"孤立封閉、逃避人群、過度鑽牛角尖", up:"適合暫時遠離塵囂、靜心整理思緒的時期。透過向內探索，你會看清問題的本質並找到智慧答案。", rev:"過度的孤獨與封閉反而加深焦慮。適時向信任的朋友傾訴交流，能幫你打破思維死角。" },
+      { code:"ar10", suit:"major", suitName:"大阿爾克那・火", name:"X 命運之輪", en:"WHEEL OF FORTUNE", kUp:"轉折、好運降臨、週期變化、契機", kRev:"突發變故、抗拒改變、時機尚未成熟", up:"命運的轉折點已經到來，順應時勢與變化將為你帶來意想不到的好運與新機會，保持開放心態迎接。", rev:"面對突如其來的波動不必過度抗拒。低潮只是週期的一部分，從重複的模式中學習，靜待轉機。" },
+      { code:"ar11", suit:"major", suitName:"大阿爾克那・風", name:"XI 正義", en:"JUSTICE", kUp:"公平、因果回報、客觀理性、契約", kRev:"失衡、偏見、逃避責任、不公待遇", up:"所有的付出都將得到客觀且公平的結果。保持誠實、權衡利弊，適合處理合約、法律或重要決策。", rev:"局面可能存在偏頗或資訊不對等，也提醒你反躬自省是否逃避了應承擔的責任。" },
+      { code:"ar12", suit:"major", suitName:"大阿爾克那・水", name:"XII 倒吊人", en:"THE HANGED MAN", kUp:"換位思考、暫停等待、頓悟、捨得", kRev:"無謂犧牲、停滯拖延、固執己見", up:"眼前的停滯其實是為了讓你徹底轉換視角。放下急於求成的執念，退一步看清全局，將會有所領悟。", rev:"你可能正陷入無意義的消耗或委屈求全之中。是時候停止無止境的等待，主動改變現狀。" },
+      { code:"ar13", suit:"major", suitName:"大阿爾克那・水", name:"XIII 死神", en:"DEATH", kUp:"徹底轉化、結束舊局、重生、告別", kRev:"抗拒改變、執著過去、停滯不前", up:"舊的階段已經完成使命，勇敢告別不再適合你的人事物，才能為全新的生命能量清出空間。", rev:"緊抓著已失去活力的過去不放，只會延緩新生的到來。承認改變的必要性，放手即是解脫。" },
+      { code:"ar14", suit:"major", suitName:"大阿爾克那・火", name:"XIV 節制", en:"TEMPERANCE", kUp:"平衡調和、療癒、耐心、中庸之道", kRev:"失衡、極端情緒、溝通協調困難", up:"不同立場與元素正逐漸融合成和諧的狀態。保持耐心與溫和的節奏，身心與事務都將獲得療癒與穩定。", rev:"生活或情緒偏向極端，例如過度勞累或缺乏耐性。需要重新調整步伐，找回內外平衡。" },
+      { code:"ar15", suit:"major", suitName:"大阿爾克那・土", name:"XV 惡魔", en:"THE DEVIL", kUp:"慾望執念、物質誘惑、關係束縛", kRev:"覺醒掙脫、看清真相、重獲自由", up:"提醒你檢視是否受困於過度執著、不良習慣或依賴關係。其實鎖住你的枷鎖，往往來自內心的渴望。", rev:"你開始意識到不健康的束縛並準備掙脫。這是重拾自主權與心理自由的重要轉折。" },
+      { code:"ar16", suit:"major", suitName:"大阿爾克那・火", name:"XVI 高塔", en:"THE TOWER", kUp:"突發巨變、打破假象、震撼覺醒", kRev:"延遲崩解、害怕改變、小幅震盪", up:"建立在脆弱或虛假基礎上的事物將被突如其來的真相打破。雖然震撼，卻是重建真實生活的必要契機。", rev:"危機正在醞釀但你試圖維持表面和平。與其被動等待衝擊，不如主動進行調整與修正。" },
+      { code:"ar17", suit:"major", suitName:"大阿爾克那・風", name:"XVII 星星", en:"THE STAR", kUp:"希望、靈感湧現、心靈療癒、願景", kRev:"暫時失望、失去信心、靈感枯竭", up:"風雨過後最明亮的指引。保持信念與樂觀，你的理想正在宇宙祝福下逐步靠近，迎來平靜與希望。", rev:"近期的挫折讓你對未來感到有些疲倦與悲觀。給自己一點時間修復心靈，希望從未遠離。" },
+      { code:"ar18", suit:"major", suitName:"大阿爾克那・水", name:"XVIII 月亮", en:"THE MOON", kUp:"迷霧未知、潛意識、夢境、不安", kRev:"迷霧漸散、真相浮現、克服恐懼", up:"目前資訊仍不明朗，容易受到表面假象或內心恐懼的干擾。暫緩重大決定，細心留意直覺與細節。", rev:"原本令人困惑的謎團或焦慮正在慢慢消散，隱藏的事實即將明朗，逐步看清前方道路。" },
+      { code:"ar19", suit:"major", suitName:"大阿爾克那・火", name:"XIX 太陽", en:"THE SUN", kUp:"成功喜悅、光明清晰、活力、坦誠", kRev:"過度樂觀、短暫陰霾、延遲的成功", up:"極為正向且充滿熱力的牌！所有陰霾都將消散，迎來清晰、成就與真誠的快樂，大膽展現自我吧。", rev:"大方向依舊樂觀，但可能因細節疏忽或過度自信而使成果略打折扣，保持踏實即可撥雲見日。" },
+      { code: "ar20", suit: "major", suitName: "大阿爾克那・火", name: "XX 審判", en: "JUDGEMENT", kUp: "覺醒召喚、重要評估、寬恕與重生", kRev: "自我懷疑、逃避面對、錯失良機", up: "過去的努力與經驗迎來關鍵的總結與昇華。聽從內心真實的召喚、寬恕過往，準備邁入全新層次。", rev: "過度的自責或猶豫不決，可能讓你錯過眼前的升級機會。放下懊悔，勇敢做出回應。" },
+      { code:"ar21", suit:"major", suitName:"大阿爾克那・土", name:"XXI 世界", en:"THE WORLD", kUp:"圓滿完成、最高成就、和諧、新循環", kRev:"差臨門一腳、尚未收尾、延遲達成", up:"一段重要旅程迎來圓滿的收官與豐碩成就！你已整合了所有學習，可喜可賀，並準備開啟更寬廣的循環。", rev:"距離最終圓滿只剩最後一步，可能還有遺留的細節或心理課題需要完成，切勿半途而廢。" },
+      // Wands
+      { code:"waac", suit:"wands", suitName:"權杖・火元素", name:"權杖王牌", en:"ACE OF WANDS", kUp:"熱情火花、新計畫、靈感爆發、行動", kRev:"動力不足、計畫延誤、方向不明", up:"一股強烈的靈感與行動熱情正在點燃！非常適合開展新事業、新計畫或大膽追求心中熱愛的事物。", rev:"內心雖有想法但缺乏落實的動力，或計畫因時機未熟而受阻，建議先釐清核心目標。" },
+      { code:"wa02", suit:"wands", suitName:"權杖・火元素", name:"權杖二", en:"TWO OF WANDS", kUp:"遠見規劃、探索可能、格局拓展", kRev:"害怕未知、計畫受限、原地踏步", up:"你已擁有初步基礎，正站在高處眺望更遠的版圖。適合制定長遠策略，勇敢踏出跨領域的一步。", rev:"對離開舒適圈感到猶豫，或是過於執著細節而忽略了大局規劃。" },
+      { code:"wa03", suit:"wands", suitName:"權杖・火元素", name:"權杖三", en:"THREE OF WANDS", kUp:"拓展合作、等待成果、遠方機會", kRev:"合作延遲、期望落空、視野受限", up:"前期的努力已開始向外延伸，適合跨界合作、貿易旅行或擴展市場，好消息正從遠方傳來。", rev:"外務或合作進度不如預期順暢，需要重新檢視策略並多保留一點緩衝時間。" },
+      { code:"wa04", suit:"wands", suitName:"權杖・火元素", name:"權杖四", en:"FOUR OF WANDS", kUp:"歡慶穩固、階段成果、歸屬感、和諧", kRev:"短暫不安、慶祝推遲、關係小磨擦", up:"象徵階段性的圓滿與值得慶祝的喜悅！家庭和諧、團隊融洽，或迎來喬遷、婚慶與穩固的合作關係。", rev:"雖然大局穩定，但內心對歸屬感仍有些許不安，或籌備過程出現瑣碎的小狀況。" },
+      { code:"wa05", suit:"wands", suitName:"權杖・火元素", name:"權杖五", en:"FIVE OF WANDS", kUp:"良性競爭、意見分歧、活力切磋", kRev:"逃避衝突、內耗混亂、矛盾逐漸化解", up:"周遭充滿不同的聲音與競爭壓力。將這股摩擦視為激發成長的切磋，保持風度便能脫穎而出。", rev:"可能正試圖避開紛爭，或陷入無意義的內耗；適時整理混亂的溝通，秩序將會恢復。" },
+      { code:"wa06", suit:"wands", suitName:"權杖・火元素", name:"權杖六", en:"SIX OF WANDS", kUp:"勝利凱旋、公開肯定、自信榮耀", kRev:"傲慢自滿、成就被低估、信心動搖", up:"你的努力獲得了眾人的讚賞與肯定！這是一個充滿榮耀與自信的時刻，盡情享受勝利的果實。", rev:"留意別因一時順遂而流於驕傲，或因為過度在意他人評價而感到失落。" },
+      { code:"wa07", suit:"wands", suitName:"權杖・火元素", name:"權杖七", en:"SEVEN OF WANDS", kUp:"堅守立場、勇於捍衛、站穩優勢", kRev:"感到疲憊、退讓妥協、腹背受敵", up:"面對外界的挑戰與質疑，你依然佔據有利位置。只要堅定立場、不輕易退縮，就能守住成果。", rev:"長期防守讓你有些力不從心，思考是否該適度調整戰術或尋求盟友支援。" },
+      { code:"wa08", suit:"wands", suitName:"權杖・火元素", name:"權杖八", en:"EIGHT OF WANDS", kUp:"迅速進展、好消息傳來、行動順暢", kRev:"進度延誤、溝通誤會、過於倉促", up:"阻礙已消除，事情正以極快的速度推進！期待的消息、旅行或專案都將迅速落實，把握當下節奏。", rev:"急於求成反而容易出錯或產生誤會，放慢語速與行動節奏，避免遺漏關鍵細節。" },
+      { code:"wa09", suit:"wands", suitName:"權杖・火元素", name:"權杖九", en:"NINE OF WANDS", kUp:"堅毅防守、最後堅持、歷練後的謹慎", kRev:"防衛過當、身心俱疲、幾乎放棄", up:"雖然經歷過不少考驗與疲憊，但距離終點已不遠。保持警覺與韌性，再堅持一下就能跨過難關。", rev:"過度的戒心讓你無法信任他人，或已經快到負荷極限，務必適時放鬆休息。" },
+      { code:"wa10", suit:"wands", suitName:"權杖・火元素", name:"權杖十", en:"TEN OF WANDS", kUp:"重擔壓力、責任繁重、獨自承擔", kRev:"學會放手、卸下重擔、分工減壓", up:"你扛起了過多的責任與任務，雖然展現了負責的態度，但也壓得自己喘不過氣。試著懂得拒絕或分工。", rev:"意識到無法凡事親力親為，開始釋放不必要的壓力，或是因負荷過重而感到崩潰。" },
+      { code:"wapa", suit:"wands", suitName:"權杖・火元素", name:"權杖侍者", en:"PAGE OF WANDS", kUp:"熱情探索、好消息、新奇點子、學習", kRev:"三分鐘熱度、計畫不周、延遲消息", up:"充滿朝氣與好奇心的新訊息或新契機！適合勇敢嘗試新鮮事物，帶著純粹的熱情展開探索。", rev:"想法很多卻難以持久，或缺乏實際執行步驟，行動前需多一份踏實準備。" },
+      { code:"wakn", suit:"wands", suitName:"權杖・火元素", name:"權杖騎士", en:"KNIGHT OF WANDS", kUp:"果敢行動、冒險精神、衝勁十足", kRev:"魯莽躁進、缺乏耐心、半途而廢", up:"充滿魅力與爆發力的行動派能量！遇到機會就大膽直前，你的熱情與果斷能快速打開局面。", rev:"行動過於急躁或缺乏長遠耐性，小心因脾氣暴躁或考慮不周而引發問題。" },
+      { code:"waqu", suit:"wands", suitName:"權杖・火元素", name:"權杖王后", en:"QUEEN OF WANDS", kUp:"自信魅力、獨立熱情、溫暖領袖", kRev:"嫉妒不安、強勢控制、自信低落", up:"散發著陽光般的自信與迷人風采！你清楚自己的價值，以熱情與真誠吸引貴人與機會自然靠近。", rev:"內在可能缺乏安全感而表現得過於強勢，或暫時失去了原有的熱情與活力。" },
+      { code:"waki", suit:"wands", suitName:"權杖・火元素", name:"權杖國王", en:"KING OF WANDS", kUp:"遠見領袖、果斷格局、創業精神", kRev:"專斷獨行、急躁易怒、期望過高", up:"具備卓越的領導風範與宏大願景。現在適合站在主導位置統合資源，大膽帶領團隊或計畫邁向成功。", rev:"過於固執己見或對人要求過高，試著多傾聽團隊與夥伴的聲音，避免太過強勢。" },
+      // Cups
+      { code:"cuac", suit:"cups", suitName:"聖杯・水元素", name:"聖杯王牌", en:"ACE OF CUPS", kUp:"新戀情、愛與豐沛情感、心靈滋潤", kRev:"壓抑情感、內心空虛、愛意受阻", up:"象徵愛、喜悅與直覺的泉源湧現！無論是新戀情、真摯友誼或創作靈感，都將深深滋養你的心靈。", rev:"可能因為過往受傷而不敢敞開心扉，或情感付出未獲即時回應，先學會溫柔擁抱自己。" },
+      { code:"cu02", suit:"cups", suitName:"聖杯・水元素", name:"聖杯二", en:"TWO OF CUPS", kUp:"心靈契合、平等互愛、愉快合作", kRev:"溝通隔閡、關係失衡、小誤會", up:"兩顆心靈在平等與尊重中相互吸引。代表甜蜜的愛情交流、深厚友誼或彼此信任的夥伴合作。", rev:"關係中可能出現價值觀落差或溝通不順，需要坦誠對話來修復彼此的默契。" },
+      { code:"cu03", suit:"cups", suitName:"聖杯・水元素", name:"聖杯三", en:"THREE OF CUPS", kUp:"聚會歡慶、友誼支持、團隊分享", kRev:"社交疲乏、流言蜚語、過度縱情", up:"與摯友或夥伴共享喜悅的歡樂時光！人際互動熱絡，團體合作順暢，適合舉辦聚會或分享好消息。", rev:"留意社交場合的是非或第三方干擾，也可能感到聚會雖多但內心卻有些疲憊。" },
+      { code:"cu04", suit:"cups", suitName:"聖杯・水元素", name:"聖杯四", en:"FOUR OF CUPS", kUp:"倦怠沉思、忽略眼前機會、冷淡", kRev:"重新振作、把握新機、走出低潮", up:"你可能對現狀感到提不起勁或過度沉浸在個人情緒中，因而忽略了宇宙正悄悄遞到眼前的新機會。", rev:"沉思期即將結束，你準備好打開心門重新與外界互動，並把握眼前的轉機。" },
+      { code:"cu05", suit:"cups", suitName:"聖杯・水元素", name:"聖杯五", en:"FIVE OF CUPS", kUp:"失落哀傷、遺憾過去、忽略所剩", kRev:"走出陰霾、接納現實、重新出發", up:"因失去或遺憾而感到傷心是人之常情，但別忘了轉身看看身後依然完好的兩個聖杯——希望仍在。", rev:"正在從傷痛中慢慢復原，學會原諒過去並把目光重新聚焦於身邊值得珍惜的人事物。" },
+      { code:"cu06", suit:"cups", suitName:"聖杯・水元素", name:"聖杯六", en:"SIX OF CUPS", kUp:"美好回憶、純真善意、舊人重逢", kRev:"沉溺過去、難以長大、向前邁進", up:"充滿溫馨與懷舊氣息。可能與老朋友重逢、回到熟悉的地方，或收到一份來自他人單純真摯的善意。", rev:"過於留戀過去的美好可能會阻礙眼前的成長，是時候帶著祝福迎接全新的當下。" },
+      { code:"cu07", suit:"cups", suitName:"聖杯・水元素", name:"聖杯七", en:"SEVEN OF CUPS", kUp:"選項繁多、美好幻想、容易迷惘", kRev:"看清現實、果斷取捨、回歸務實", up:"眼前出現許多誘人的選項與憧憬，但其中夾雜著不切實際的幻象。先冷靜分辨虛實，再做出選擇。", rev:"從白日夢中清醒過來，開始釐清自己真正想要的是什麼，並採取務實的行動。" },
+      { code:"cu08", suit:"cups", suitName:"聖杯・水元素", name:"聖杯八", en:"EIGHT OF CUPS", kUp:"勇敢離開、追尋更高意義、斷捨離", kRev:"猶豫不捨、害怕離開現狀、回頭", up:"即便表面一切看似安穩，但內心清楚這裡已無法滿足靈魂。你決定轉身離開，尋找更深層的意義。", rev:"明知該放下卻因習慣或恐懼而遲遲不願離開，問問自己真正留戀的是什麼。" },
+      { code:"cu09", suit:"cups", suitName:"聖杯・水元素", name:"聖杯九", en:"NINE OF CUPS", kUp:"願望成真、滿足快樂、享受生活", kRev:"表面滿足、過度放縱、內心空虛", up:"俗稱的「許願牌」！情感與生活上的期待正朝著令人滿意的方向實現，享受當下的富足與成就感。", rev:"外在物質雖豐足，內心卻覺得少了一塊；檢視目標是否真正符合心之所向，避免過度貪圖享樂。" },
+      { code:"cu10", suit:"cups", suitName:"聖杯・水元素", name:"聖杯十", en:"TEN OF CUPS", kUp:"幸福圓滿、家庭和樂、深層歸屬", kRev:"家庭小磨擦、價值觀差異、理想落差", up:"情感的最高圓滿境界！代表深厚的愛、家庭的溫暖支持以及與所愛之人共築的長久幸福與和平。", rev:"家庭或親密關係中有些許溝通待解的細微裂痕，多花時間陪伴傾聽便能修補。" },
+      { code:"cupa", suit:"cups", suitName:"聖杯・水元素", name:"聖杯侍者", en:"PAGE OF CUPS", kUp:"浪漫訊息、藝術靈感、溫柔好意", kRev:"情緒敏感、逃避現實、不成熟的愛", up:"帶著溫柔心意與創意靈感的小信使。可能收到甜蜜的問候、道歉、邀約，或激發出美好的藝術想法。", rev:"情緒容易受到小事波動，或因為害羞與不自信而壓抑了真實的表達。" },
+      { code:"cukn", suit:"cups", suitName:"聖杯・水元素", name:"聖杯騎士", en:"KNIGHT OF CUPS", kUp:"浪漫追求、優雅邀請、追隨心之所向", kRev:"不切實際、情緒化、空頭支票", up:"充滿詩意與浪漫情懷的行動者！代表美好的邀約、真誠的告白，或是跟隨內心理想展開的行動。", rev:"甜言蜜語背後可能缺乏實際承擔，感情或合作上需多觀察對方的真實行動。" },
+      { code:"cuqu", suit:"cups", suitName:"聖杯・水元素", name:"聖杯王后", en:"QUEEN OF CUPS", kUp:"同理心、溫柔直覺、心靈療癒", kRev:"情緒過度泛濫、過度敏感、忽略界線", up:"內心深邃如海，擁有極強的同理心與直覺力。用溫柔與傾聽去包容一切，同時也深受他人信賴。", rev:"容易吸收他人的負面情緒而感到內耗，提醒自己建立健康的情緒界線，先照顧好內心。" },
+      { code:"cuki", suit:"cups", suitName:"聖杯・水元素", name:"聖杯國王", en:"KING OF CUPS", kUp:"情緒成熟、沉穩包容、智慧調解", kRev:"情緒壓抑、冷漠疏離、逃避感受", up:"即便身處波濤洶湧之中依然保持內心平靜。代表成熟穩重的情感態度、良好的危機處理與慈悲的智慧。", rev:"習慣把真實情緒深藏心底或表現得過於冷淡，試著信任身邊的人並適度表達感受。" },
+      // Swords
+      { code:"swac", suit:"swords", suitName:"寶劍・風元素", name:"寶劍王牌", en:"ACE OF SWORDS", kUp:"思緒清晰、突破真相、果斷決策", kRev:"思維混亂、溝通障礙、猶豫錯誤", up:"一道劃破迷霧的智慧之光！象徵思路清晰、看穿問題核心，適合做出果斷的決定或開啟理性溝通。", rev:"想法雜亂無章或被片面資訊誤導，目前不適合倉促下定論，先釐清事實真相。" },
+      { code:"sw02", suit:"swords", suitName:"寶劍・風元素", name:"寶劍二", en:"TWO OF SWORDS", kUp:"僵局難決、逃避選擇、理性壓抑情感", kRev:"打破僵局、面對現實、做出抉擇", up:"面臨兩難選擇而刻意蒙上雙眼維持表面平衡。逃避無法解決問題，終究需要睜開眼面對現實。", rev:"內心的掙扎即將結束，雖然看清真相或許有些不易，但卻能讓你真正走出僵局。" },
+      { code:"sw03", suit:"swords", suitName:"寶劍・風元素", name:"寶劍三", en:"THREE OF SWORDS", kUp:"心痛傷感、真相刺痛、言語傷害", kRev:"療傷釋懷、放下痛苦、原諒過去", up:"一段令人心碎的經歷、失落或刺耳的真相。允許自己流淚並面對這份痛楚，這是心靈淨化的過程。", rev:"最痛苦的時刻已經過去，開始接受現實並逐步從傷痛中走出來，迎向療癒。" },
+      { code:"sw04", suit:"swords", suitName:"寶劍・風元素", name:"寶劍四", en:"FOUR OF SWORDS", kUp:"充分休息、靜養充電、暫停思考", kRev:"過度勞累、結束休養、準備復出", up:"經歷一番奔波與思慮後，現在最需要的是徹底的休息與安靜。讓大腦與身體好好充電，切勿勉強。", rev:"休養生息已告一段落，是時候整理心情重新投入生活；或提醒你別再忽略身體發出的疲勞警訊。" },
+      { code:"sw05", suit:"swords", suitName:"寶劍・風元素", name:"寶劍五", en:"FIVE OF SWORDS", kUp:"兩敗俱傷的勝利、衝突、自私算計", kRev:"放下爭執、尋求和解、止損離場", up:"即使贏了口舌之爭，卻可能失去更珍貴的信任與關係。審視眼前的爭執是否真的值得你付出代價。", rev:"願意放下無謂的面子與對立，選擇止損或進行理性的善後溝通。" },
+      { code:"sw06", suit:"swords", suitName:"寶劍・風元素", name:"寶劍六", en:"SIX OF SWORDS", kUp:"過渡平靜、離開混亂、遷移成長", kRev:"抗拒移動、過去包袱未清、進度緩慢", up:"正帶著過往的經驗緩緩駛離風浪，朝向更平靜安穩的彼岸前進。雖然有些許不捨，但局勢正逐漸好轉。", rev:"仍被未解決的舊問題拖住腳步，試著卸下心理包袱，才能順利邁入下一階段。" },
+      { code:"sw07", suit:"swords", suitName:"寶劍・風元素", name:"寶劍七", en:"SEVEN OF SWORDS", kUp:"策略謀劃、暗中行事、留意隱瞞", kRev:"秘密揭露、良心發現、改變策略", up:"需要運用機智與靈活策略應對局勢；同時也提醒你留意周遭是否有人有所隱瞞，重要細節多加查證。", rev:"隱藏的事情再也瞞不住，或是決定放棄迂迴的做法，選擇坦蕩直接地面對問題。" },
+      { code:"sw08", suit:"swords", suitName:"寶劍・風元素", name:"寶劍八", en:"EIGHT OF SWORDS", kUp:"自我設限、無助困頓、恐懼束縛", kRev:"看清出路、掙脫焦慮、重獲自信", up:"感覺被困在進退兩難的處境中，但其實綁住你的多半是內心的恐懼與負面假設，只要跨出一步便能解套。", rev:"開始拿掉遮蔽雙眼的布條，意識到自己其實擁有改變現狀的力量與選擇權。" },
+      { code:"sw09", suit:"swords", suitName:"寶劍・風元素", name:"寶劍九", en:"NINE OF SWORDS", kUp:"深夜焦慮、失眠擔憂、過度腦補", kRev:"焦慮緩解、面對現實、尋求傾訴", up:"腦海中不斷反覆放大尚未發生的擔憂，導致壓力與失眠。把恐懼寫下來或找人聊聊，你會發現事情沒那麼糟。", rev:"最煎熬的焦慮感開始退潮，逐漸從內耗的噩夢中醒來，尋回踏實的應對方式。" },
+      { code:"sw10", suit:"swords", suitName:"寶劍・風元素", name:"寶劍十", en:"TEN OF SWORDS", kUp:"徹底結束、觸底反彈、黎明將至", kRev:"熬過低谷、恢復元氣、拒絕再受傷", up:"代表一個艱難局面已經走到徹底的終點，情況不會再更壞了。遠方的曙光已經升起，準備迎接新生。", rev:"最黑暗的階段已經過去，身心正慢慢復原並從慘痛教訓中站起來。" },
+      { code:"swpa", suit:"swords", suitName:"寶劍・風元素", name:"寶劍侍者", en:"PAGE OF SWORDS", kUp:"敏銳觀察、求知慾、直率消息", kRev:"言語尖銳、流言八卦、草率發言", up:"思維敏捷且充滿好奇心，適合蒐集資料、學習新技能或保持警覺觀察局勢變化。", rev:"說話容易不經思考而傷人，或是收到不夠準確的片面消息，記得查證再做反應。" },
+      { code:"swkn", suit:"swords", suitName:"寶劍・風元素", name:"寶劍騎士", en:"KNIGHT OF SWORDS", kUp:"雷厲風行、直奔目標、辯才無礙", kRev:"過於衝動、尖酸好鬥、缺乏考量", up:"以極快的速度與犀利的邏輯直擊問題核心！適合快刀斬亂麻地推進任務，但別忘了顧及他人感受。", rev:"行動與言詞過於激烈衝動，容易在無意間樹敵或因思考不周而撞牆。" },
+      { code:"swqu", suit:"swords", suitName:"寶劍・風元素", name:"寶劍王后", en:"QUEEN OF SWORDS", kUp:"獨立冷靜、清晰界線、客觀洞察", kRev:"過於冷酷、刻薄批判、心防深重", up:"歷練過後展現出的優雅與理性。你能夠不受情緒左右、直指核心地判斷局勢，並堅定守護個人原則。", rev:"因過往傷痛而築起高牆，表現得過於嚴厲或疏離，適度展現一點柔軟會讓溝通更順利。" },
+      { code:"swki", suit:"swords", suitName:"寶劍・風元素", name:"寶劍國王", en:"KING OF SWORDS", kUp:"公正權威、高超智慧、理性分析", kRev:"濫用權威、冷漠算計、剛愎自用", up:"代表極高的專業知識、清晰的判斷力與公正無私的態度。適合諮詢法律、財務或策略型專家的建議。", rev:"過度冷酷的理智可能顯得不近人情，小心別讓知識或立場變成壓迫他人的工具。" },
+      // Pentacles
+      { code:"peac", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣王牌", en:"ACE OF PENTACLES", kUp:"財運機會、物質豐盛、務實起點", kRev:"錯失良機、財務規劃不足、延遲獲利", up:"宇宙送來一份實實在在的物質祝福！可能是加薪、投資機會、健康好轉或一個穩定長久的新事業起點。", rev:"機會出現但根基尚不穩固，投資或花費前務必做好預算評估，避免盲目投入。" },
+      { code:"pe02", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣二", en:"TWO OF PENTACLES", kUp:"靈活平衡、多工處理、財務週轉", kRev:"分身乏術、入不敷出、手忙腳亂", up:"同時兼顧多項任務或收支之間保持著巧妙的平衡。只要維持彈性與好心態，就能輕鬆應對變化。", rev:"同時處理太多事情讓你感到吃力，財務或時間管理出現漏洞，需要立刻排定優先順序。" },
+      { code:"pe03", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣三", en:"THREE OF PENTACLES", kUp:"團隊合作、專業打磨、品質受肯定", kRev:"配合不順、缺乏專業、敷衍了事", up:"透過與專業夥伴的良好分工與持續精進技藝，你的作品或工作表現將獲得高度認可與實質回報。", rev:"團隊之間缺乏共識，或對細節不夠用心，需要重新對齊目標並提升執行品質。" },
+      { code:"pe04", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣四", en:"FOUR OF PENTACLES", kUp:"穩健守財、安全感、保守謹慎", kRev:"過度吝嗇、恐懼失去、開始適度消費", up:"目前財務與資源處於穩固狀態，懂得積蓄與保護既有成果；但也要留意別因為太過保守而錯失成長。", rev:"太過執著於金錢或控制權反而帶來壓力，或者決定鬆開緊握的雙手，讓資源健康流動。" },
+      { code:"pe05", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣五", en:"FIVE OF PENTACLES", kUp:"財務吃緊、感到孤立、忽略身邊援助", kRev:"度過難關、找到協助、財務漸好轉", up:"可能正面臨物質壓力、健康不適或心靈上的孤單感。抬起頭來，其實溫暖的幫助就在不遠處等著你。", rev:"艱難的時期正在逐步好轉，你找到了解決財務或生活困境的方法，重新找回安全感。" },
+      { code:"pe06", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣六", en:"SIX OF PENTACLES", kUp:"慷慨分享、互惠互利、獲得資助", kRev:"付出失衡、附帶條件的幫助、債負", up:"資源正處於良性流動之中！無論是獲得他人的幫助、獎金，或主動分享資源給需要的人，皆能帶來福報。", rev:"關係或金錢往來中出現不對等，留意那些看似好意卻帶有隱藏條件的交換。" },
+      { code:"pe07", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣七", en:"SEVEN OF PENTACLES", kUp:"耐心耕耘、檢視成果、長期投資", kRev:"缺乏耐性、收穫不如預期、調整方向", up:"你已辛勤播種並付出許多努力，現在適合停下來評估進度。果實正在慢慢成熟，保持耐心靜待收成。", rev:"感覺投入與回報不成正比而感到氣餒，檢視目前的投入方向是否需要適時調整。" },
+      { code:"pe08", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣八", en:"EIGHT OF PENTACLES", kUp:"專注匠心、精進技能、踏實工作", kRev:"枯燥乏味、敷衍工作、追求捷徑", up:"一步一腳印地打磨專業實力！你的專注、耐心與對細節的堅持，將會打造出極具價值的成果。", rev:"對重複性的工作感到疲乏，或試圖投機取巧，提醒自己找回對專業的熱忱與標準。" },
+      { code:"pe09", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣九", en:"NINE OF PENTACLES", kUp:"經濟獨立、優雅豐足、自我成就", kRev:"過度揮霍、依賴他人、感到寂寞", up:"透過自己的努力獲得了豐厚的物質回報與自由！享受高雅舒適的生活品質，為獨立自信的自己感到驕傲。", rev:"留意衝動消費或財務依賴的問題，同時確認外在的成功是否也帶來了內心的滿足。" },
+      { code:"pe10", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣十", en:"TEN OF PENTACLES", kUp:"家族繁榮、長遠基業、財富傳承", kRev:"家庭財務糾紛、傳統壓力、基礎動搖", up:"物質與家庭生活的最高豐盛！代表穩固的家業、長遠的財務保障、家族的祝福與世代相傳的智慧。", rev:"可能因家族觀念差異或遺產財務問題產生摩擦，妥善溝通並為自己建立穩固的基礎。" },
+      { code:"pepa", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣侍者", en:"PAGE OF PENTACLES", kUp:"務實學習、財務好消息、專注規劃", kRev:"缺乏執行力、好高騖遠、拖延怠惰", up:"非常適合學習實用技能、開啟理財規劃或收到工作錄取與獎學金等踏實的好消息。", rev:"雖有目標卻遲遲未見實際行動，或因為分心而忽略了腳踏實地的準備。" },
+      { code:"pekn", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣騎士", en:"KNIGHT OF PENTACLES", kUp:"穩健可靠、按部就班、堅持到底", kRev:"墨守成規、固執無趣、進度過慢", up:"雖然步調不快，但每一步都走得極其紮實可靠！你的誠信、耐心與責任感最終會帶來最穩妥的成功。", rev:"過度保守僵化容易錯失新變化，偶爾也需要注入一點靈活與突破常規的勇氣。" },
+      { code:"pequ", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣王后", en:"QUEEN OF PENTACLES", kUp:"務實溫柔、善於理財、照料生活", kRev:"過度操勞、忽略自我、過度看重物質", up:"兼具實務能力與溫暖母性光輝，能把工作、家庭與財務打理得井井有條，同時帶來令人安心的踏實感。", rev:"忙著照顧身邊所有人的生活起居，卻忘了留時間寵愛自己，或過度擔憂物質安全感。" },
+      { code:"peki", suit:"pentacles", suitName:"錢幣・土元素", name:"錢幣國王", en:"KING OF PENTACLES", kUp:"事業有成、穩重富足、商業智慧", kRev:"貪婪固執、過度重視金錢、控制慾", up:"代表成熟穩健的成功典範！你在事業或財務管理上展現出極佳的判斷力與可靠性，財富與地位穩固成長。", rev:"小心變得過於市儈或固執己見，別讓對物質的執著影響了人際間的真誠溫度。" }
+    ].map(c => ({
+      ...c,
+      elem: c.suit === "wands" ? "fire" : c.suit === "cups" ? "water" : c.suit === "swords" ? "air" : c.suit === "pentacles" ? "earth" : MAJOR_ELEM[c.code]
+    }));
+
+    const SPREADS = {
+      daily: { name: "每日單張指引", count: 1, labels: ["當下核心指引"] },
+      time: { name: "時間之流牌陣", count: 3, labels: ["過去・成因", "現在・處境", "未來・發展"] },
+      love: { name: "維納斯之愛", count: 3, labels: ["你的真實狀態", "對方的心意", "關係未來走向"] },
+      pentagram: { name: "五芒星陣", count: 5, labels: ["目前現況", "核心阻礙", "潛意識影響", "最佳建議", "最終結果"] },
+      celtic: {
+        name: "凱爾特十字牌陣", count: 10,
+        labels: [
+          "1. 核心現況", "2. 交叉影響(挑戰/助力)", "3. 潛意識根基", "4. 過去影響",
+          "5. 顯意識目標", "6. 近期未來", "7. 自我態度", "8. 外在環境",
+          "9. 希望與恐懼", "10. 最終結果"
+        ]
+      }
+    };
+
+    // === 1. AMBIENT GOLD DUST CANVAS ===
+    (function initDust() {
+      const canvas = document.getElementById("dustCanvas");
+      const ctx = canvas.getContext("2d");
+      let w, h, particles = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+      for (let i = 0; i < 45; i++) {
+        particles.push({
+          x: Math.random() * w, y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.4,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.35 - 0.08,
+          alpha: Math.random() * 0.55 + 0.15
+        });
+      }
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(235, 200, 120, ${p.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    // === 2. REAL-TIME MOON PHASE CALCULATOR ===
+    (function initMoonPhase() {
+      const synodic = 29.53058867;
+      const knownNewMoon = new Date(Date.UTC(2000, 0, 6, 18, 14, 0));
+      const daysSince = (Date.now() - knownNewMoon.getTime()) / 86400000;
+      const age = ((daysSince % synodic) + synodic) % synodic;
+      const phases = [
+        { max: 1.84, emoji: "🌑", name: "新月 (New Moon)", tip: "適合許願、播種與設定全新意圖" },
+        { max: 5.53, emoji: "🌒", name: "眉月 (Waxing Crescent)", tip: "適合探索靈感、啟動初步行動" },
+        { max: 9.22, emoji: "🌓", name: "上弦月 (First Quarter)", tip: "適合做出果斷決定、突破眼前阻礙" },
+        { max: 12.91, emoji: "🌔", name: "盈凸月 (Waxing Gibbous)", tip: "適合精進調整細節、累積顯化動能" },
+        { max: 16.61, emoji: "🌕", name: "滿月 (Full Moon)", tip: "直覺最敏銳的時刻，適合收穫與真相顯現" },
+        { max: 20.30, emoji: "🌖", name: "虧凸月 (Waning Gibbous)", tip: "適合感恩分享、反思並沉澱經驗" },
+        { max: 23.99, emoji: "🌗", name: "下弦月 (Last Quarter)", tip: "適合斷捨離、釋放舊有執念與壓力" },
+        { max: 27.68, emoji: "🌘", name: "殘月 (Waning Crescent)", tip: "適合靜心休養、傾聽夢境與內在智慧" },
+        { max: 30, emoji: "🌑", name: "新月 (New Moon)", tip: "適合許願、播種與設定全新意圖" }
+      ];
+      const p = phases.find(item => age <= item.max) || phases[0];
+      document.getElementById("moonEmoji").textContent = p.emoji;
+      document.getElementById("moonPhaseName").textContent = `今日月相：${p.name}`;
+      document.getElementById("moonAdvice").textContent = `— ${p.tip}`;
+    })();
+
+    // === 3. WEB AUDIO API MYSTICAL SOUND SYNTH ===
+    const SoundFX = {
+      ctx: null,
+      enabled: false,
+      droneGain: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      },
+      toggle() {
+        this.enabled = !this.enabled;
+        if (this.enabled) {
+          this.init();
+          this.startDrone();
+        } else {
+          this.stopDrone();
+        }
+        return this.enabled;
+      },
+      startDrone() {
+        if (!this.ctx || this.droneGain) return;
+        const master = this.ctx.createGain();
+        master.gain.setValueAtTime(0.001, this.ctx.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.035, this.ctx.currentTime + 2);
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 340;
+        [110, 164.81, 220].forEach(freq => {
+          const osc = this.ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          osc.connect(filter);
+          osc.start();
+        });
+        filter.connect(master);
+        master.connect(this.ctx.destination);
+        this.droneGain = master;
+      },
+      stopDrone() {
+        if (this.droneGain && this.ctx) {
+          this.droneGain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.6);
+          const ref = this.droneGain;
+          setTimeout(() => { try { ref.disconnect(); } catch(e){} }, 700);
+          this.droneGain = null;
+        }
+      },
+      playSlide() {
+        if (!this.enabled || !this.ctx) return;
+        const bufferSize = this.ctx.sampleRate * 0.12;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = "bandpass"; bp.frequency.value = 1800;
+        const g = this.ctx.createGain();
+        g.gain.value = 0.08;
+        src.connect(bp); bp.connect(g); g.connect(this.ctx.destination);
+        src.start();
+      },
+      playChime(pitch = 528) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(pitch, now);
+        g.gain.setValueAtTime(0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+        osc.connect(g); g.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + 1.45);
+      }
+    };
+
+    // === 4. APP STATE & HELPERS ===
+    let selectedTopic = "綜合運勢";
+    let deckMode = "full";
     let spreadKey = "daily";
-    let isVintageStyle = true;
+    const STYLES = [
+      { cls: "style-vintage", label: "🎨 風格：復古羊皮紙" },
+      { cls: "style-classic", label: "🎨 風格：經典原版色" },
+      { cls: "style-darkgold", label: "🎨 風格：暗金古銅箔" }
+    ];
+    let styleIdx = 0;
+
     let shuffledDeck = [];
     let drawnCards = [];
+    let flippedCount = 0;
     let canDraw = false;
+    let readingSaved = false;
 
-    // Elements
-    const tabDivination = document.getElementById("tabDivination");
-    const tabGallery = document.getElementById("tabGallery");
-    const divinationView = document.getElementById("divinationView");
-    const galleryView = document.getElementById("galleryView");
-    const styleToggleBtn = document.getElementById("styleToggleBtn");
+    const journalKey = "tarot_grimoire_journal_v1";
+    let journalEntries = JSON.parse(localStorage.getItem(journalKey) || "[]");
 
-    const setupPanel = document.getElementById("setupPanel");
-    const readingArea = document.getElementById("readingArea");
-    const questionInput = document.getElementById("questionInput");
-    const deckModeBtns = document.querySelectorAll(".deck-mode-btn");
-    const spreadBtns = document.querySelectorAll(".choice-card");
-    const startBtn = document.getElementById("startBtn");
-    const quickDrawBtn = document.getElementById("quickDrawBtn");
-    const abortBtn = document.getElementById("abortBtn");
-    const resetBtn = document.getElementById("resetBtn");
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
 
-    const statusText = document.getElementById("statusText");
-    const deckSpreadContainer = document.getElementById("deckSpreadContainer");
-    const deckFan = document.getElementById("deckFan");
-    const stage = document.getElementById("stage");
-    const readingSection = document.getElementById("readingSection");
-    const questionDisplay = document.getElementById("questionDisplay");
-    const interpretationsList = document.getElementById("interpretationsList");
-
-    // Gallery Elements
-    const galleryGrid = document.getElementById("galleryGrid");
-    const filterPills = document.querySelectorAll(".filter-pill");
-    const gallerySearch = document.getElementById("gallerySearch");
-    const cardModal = document.getElementById("cardModal");
-    const modalClose = document.getElementById("modalClose");
-
-    // Helper to build card visual HTML (with offline fallback)
     function createCardVisualHTML(card, isReversed = false, lazy = false) {
-      const imgUrl = `${IMG_BASE}${card.code}.jpg`;
-      const lazyAttr = lazy ? 'loading="lazy"' : '';
       return `
         <div class="card-visual-wrap ${isReversed ? 'reversed' : ''}">
-          <img src="${imgUrl}" alt="${card.name}" class="real-card-img" ${lazyAttr}
+          <img src="${IMG_BASE}${card.code}.jpg" alt="${card.name}" class="real-card-img" ${lazy ? 'loading="lazy"' : ''}
             onerror="this.style.display='none'; this.nextElementSibling.classList.add('show');" />
           <div class="fallback-art">
-            <div style="font-size:0.75rem; letter-spacing:0.1em;">${card.suitName}</div>
+            <div style="font-size:0.72rem;">${card.suitName}</div>
             <div>
-              <div style="font-size:1.8rem; margin-bottom:0.4rem;">✦</div>
-              <div style="font-weight:700; font-size:1.1rem;">${card.name}</div>
-              <div style="font-family:'Cinzel',serif; font-size:0.68rem; margin-top:4px;">${card.en}</div>
+              <div style="font-size:1.7rem; margin-bottom:0.3rem;">✦</div>
+              <div style="font-weight:700; font-size:1.05rem;">${card.name}</div>
+              <div style="font-family:'Cinzel',serif; font-size:0.65rem;">${card.en}</div>
             </div>
-            <div style="font-size:0.7rem; opacity:0.75;">RIDER-WAITE</div>
+            <div style="font-size:0.65rem; opacity:0.75;">RIDER-WAITE</div>
           </div>
         </div>
       `;
     }
 
-    // Navigation & Style Toggle
-    tabDivination.addEventListener("click", () => {
-      tabDivination.classList.add("active");
-      tabGallery.classList.remove("active");
-      divinationView.classList.remove("hidden");
-      galleryView.classList.add("hidden");
+    // === 5. TOP CONTROLS & NAVIGATION ===
+    document.getElementById("styleToggleBtn").addEventListener("click", (e) => {
+      styleIdx = (styleIdx + 1) % STYLES.length;
+      document.body.className = STYLES[styleIdx].cls;
+      e.target.textContent = STYLES[styleIdx].label;
     });
 
-    tabGallery.addEventListener("click", () => {
-      tabGallery.classList.add("active");
-      tabDivination.classList.remove("active");
-      galleryView.classList.remove("hidden");
-      divinationView.classList.add("hidden");
-      if (!galleryGrid.innerHTML) renderGallery();
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      const on = SoundFX.toggle();
+      e.target.textContent = on ? "🔊 頌缽音效：開" : "🔇 頌缽音效：關";
+      e.target.classList.toggle("active", on);
     });
 
-    styleToggleBtn.addEventListener("click", () => {
-      isVintageStyle = !isVintageStyle;
-      document.body.className = isVintageStyle ? "style-vintage" : "style-classic";
-      styleToggleBtn.textContent = isVintageStyle ? "🎨 牌面：復古羊皮紙" : "🎨 牌面：經典原版色";
+    document.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.view;
+        ["divinationView", "galleryView", "journalView"].forEach(v => {
+          document.getElementById(v).classList.toggle("hidden", v !== target);
+        });
+        if (target === "galleryView" && !document.getElementById("galleryGrid").innerHTML) renderGallery();
+        if (target === "journalView") renderJournal();
+      });
     });
 
-    // Setup Choices
-    deckModeBtns.forEach(btn => {
+    document.querySelectorAll(".topic-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".topic-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedTopic = chip.dataset.topic;
+      });
+    });
+
+    document.querySelectorAll(".deck-mode-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        deckModeBtns.forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".deck-mode-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         deckMode = btn.dataset.mode;
       });
     });
 
-    spreadBtns.forEach(btn => {
+    document.querySelectorAll(".choice-card").forEach(btn => {
       btn.addEventListener("click", () => {
-        spreadBtns.forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".choice-card").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         spreadKey = btn.dataset.spread;
       });
     });
 
-    // Fisher-Yates Shuffle
+    // === 6. DIVINATION FLOW ===
+    const setupPanel = document.getElementById("setupPanel");
+    const readingArea = document.getElementById("readingArea");
+    const statusText = document.getElementById("statusText");
+    const deckSpreadContainer = document.getElementById("deckSpreadContainer");
+    const deckFan = document.getElementById("deckFan");
+    const stage = document.getElementById("stage");
+    const readingSection = document.getElementById("readingSection");
+    const quickDrawBtn = document.getElementById("quickDrawBtn");
+    const revealAllBtn = document.getElementById("revealAllBtn");
+
     function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -1163,114 +1464,111 @@
       return a;
     }
 
-    // Start Divination
-    startBtn.addEventListener("click", () => {
-      const sourcePool = deckMode === "major"
-        ? TAROT_DECK.filter(c => c.suit === "major")
-        : TAROT_DECK;
-
-      shuffledDeck = shuffle(sourcePool).map(card => ({
-        ...card,
-        isReversed: Math.random() < 0.35
-      }));
-
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const pool = deckMode === "major" ? TAROT_DECK.filter(c => c.suit === "major") : TAROT_DECK;
+      shuffledDeck = shuffle(pool).map(c => ({ ...c, isReversed: Math.random() < 0.35 }));
       drawnCards = [];
+      flippedCount = 0;
       canDraw = false;
+      readingSaved = false;
+
       stage.innerHTML = "";
-      interpretationsList.innerHTML = "";
+      stage.className = spreadKey === "celtic" ? "stage celtic-grid" : "stage";
       readingSection.classList.remove("visible");
       deckSpreadContainer.classList.remove("hidden");
-      quickDrawBtn.classList.remove("hidden");
+      quickDrawBtn.classList.add("hidden");
+      revealAllBtn.classList.add("hidden");
+      document.getElementById("saveJournalBtn").disabled = false;
+      document.getElementById("saveJournalBtn").textContent = "💾 收藏至占卜手札";
 
       setupPanel.classList.add("hidden");
       readingArea.classList.remove("hidden");
 
-      renderDeckFan();
-      statusText.textContent = `正在清洗 ${shuffledDeck.length} 張塔羅牌，請專注思考你的問題...`;
+      deckFan.innerHTML = "";
+      shuffledDeck.forEach((_, idx) => {
+        const el = document.createElement("div");
+        el.className = "deck-back-card";
+        el.addEventListener("click", () => pickCard(idx, el));
+        deckFan.appendChild(el);
+      });
+
+      statusText.textContent = `正在清洗 ${shuffledDeck.length} 張牌組，請深呼吸專注問題...`;
       deckFan.classList.add("shuffling");
+      SoundFX.playSlide();
 
       setTimeout(() => {
         deckFan.classList.remove("shuffling");
         canDraw = true;
-        updateStatusText();
-      }, 750);
+        quickDrawBtn.classList.remove("hidden");
+        updateDrawPrompt();
+      }, 720);
     });
 
-    function renderDeckFan() {
-      deckFan.innerHTML = "";
-      shuffledDeck.forEach((_, idx) => {
-        const cardEl = document.createElement("div");
-        cardEl.className = "deck-back-card";
-        cardEl.title = "點擊抽取此牌";
-        cardEl.addEventListener("click", () => pickCard(idx, cardEl));
-        deckFan.appendChild(cardEl);
-      });
-    }
-
-    function updateStatusText() {
-      const total = SPREAD_CONFIG[spreadKey].count;
+    function updateDrawPrompt() {
+      const total = SPREADS[spreadKey].count;
       const left = total - drawnCards.length;
       if (left > 0) {
         statusText.textContent = `請憑直覺抽取第 ${drawnCards.length + 1} 張牌（還需 ${left} 張）`;
       } else {
-        statusText.textContent = "抽牌完畢，正為你翻開牌陣並解析...";
+        statusText.textContent = "抽牌完畢！請點擊牌背親手翻開，或使用「一鍵全翻」";
       }
     }
 
-    function pickCard(index, fanEl) {
-      const config = SPREAD_CONFIG[spreadKey];
-      if (!canDraw || drawnCards.length >= config.count) return;
-      if (fanEl.classList.contains("picked")) return;
+    function pickCard(idx, fanEl) {
+      const cfg = SPREADS[spreadKey];
+      if (!canDraw || drawnCards.length >= cfg.count || fanEl.classList.contains("picked")) return;
 
+      SoundFX.playSlide();
       fanEl.classList.add("picked");
-      const cardData = shuffledDeck[index];
+      const cardData = shuffledDeck[idx];
       const posIdx = drawnCards.length;
       drawnCards.push(cardData);
 
-      addCardToStage(cardData, config.labels[posIdx], posIdx);
-      updateStatusText();
+      placeCardSlot(cardData, cfg.labels[posIdx], posIdx);
+      updateDrawPrompt();
 
-      if (drawnCards.length === config.count) {
+      if (drawnCards.length === cfg.count) {
         canDraw = false;
         quickDrawBtn.classList.add("hidden");
         setTimeout(() => {
           deckSpreadContainer.classList.add("hidden");
-          renderInterpretations();
-        }, 950);
+          revealAllBtn.classList.remove("hidden");
+        }, 420);
       }
     }
 
-    // Quick Draw remaining cards
     quickDrawBtn.addEventListener("click", () => {
       if (!canDraw) return;
-      const config = SPREAD_CONFIG[spreadKey];
+      const cfg = SPREADS[spreadKey];
       const fanCards = Array.from(deckFan.children);
-      while (drawnCards.length < config.count) {
-        const available = fanCards
-          .map((el, idx) => ({ el, idx }))
-          .filter(item => !item.el.classList.contains("picked"));
-        if (!available.length) break;
-        const chosen = available[Math.floor(Math.random() * available.length)];
-        pickCard(chosen.idx, chosen.el);
+      while (drawnCards.length < cfg.count) {
+        const avail = fanCards.map((el, i) => ({ el, i })).filter(x => !x.el.classList.contains("picked"));
+        if (!avail.length) break;
+        const pick = avail[Math.floor(Math.random() * avail.length)];
+        pickCard(pick.i, pick.el);
       }
     });
 
-    function addCardToStage(cardData, posLabel, orderIdx) {
+    function placeCardSlot(cardData, label, posIdx) {
       const wrapper = document.createElement("div");
-      wrapper.className = "slot-wrapper";
+      wrapper.className = `slot-wrapper pos-${posIdx}`;
 
-      const labelEl = document.createElement("div");
-      labelEl.className = "slot-label";
-      labelEl.textContent = posLabel;
+      const lbl = document.createElement("div");
+      lbl.className = "slot-label";
+      lbl.textContent = label;
 
       const cardBox = document.createElement("div");
       cardBox.className = "tarot-card";
       cardBox.innerHTML = `
         <div class="tarot-inner">
           <div class="card-face card-back">
-            <div class="card-back-inner">☽ ✦ ☾</div>
+            <div class="card-back-inner">
+              <span style="font-size:2rem;">☽ ✦ ☾</span>
+              <span class="tap-hint">點擊翻牌</span>
+            </div>
           </div>
           <div class="card-face card-front">
+            <div class="foil-overlay"></div>
             <div class="card-frame-mat">
               ${createCardVisualHTML(cardData, cardData.isReversed, false)}
             </div>
@@ -1280,38 +1578,153 @@
 
       const caption = document.createElement("div");
       caption.className = "card-caption-below";
-      const badgeClass = cardData.isReversed ? "reversed" : "upright";
-      const badgeText = cardData.isReversed ? "逆位" : "正位";
       caption.innerHTML = `
         <span class="card-caption-name">${cardData.name}</span>
-        <span class="badge ${badgeClass}">${badgeText}</span>
+        <span class="badge ${cardData.isReversed ? 'reversed' : 'upright'}">${cardData.isReversed ? '逆位' : '正位'}</span>
       `;
 
-      wrapper.appendChild(labelEl);
+      // Manual flip on click
+      cardBox.addEventListener("click", () => flipSingleCard(cardBox, caption, posIdx));
+
+      // 3D Tilt + Golden Foil Sheen on hover when flipped
+      cardBox.addEventListener("mousemove", (e) => {
+        if (!cardBox.classList.contains("flipped")) return;
+        const rect = cardBox.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const tiltX = (0.5 - y) * 14;
+        const tiltY = (x - 0.5) * 14;
+        cardBox.querySelector(".tarot-inner").style.transform = `rotateY(180deg) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+        const foil = cardBox.querySelector(".foil-overlay");
+        foil.style.setProperty("--mx", `${x * 100}%`);
+        foil.style.setProperty("--my", `${y * 100}%`);
+      });
+
+      cardBox.addEventListener("mouseleave", () => {
+        if (cardBox.classList.contains("flipped")) {
+          cardBox.querySelector(".tarot-inner").style.transform = `rotateY(180deg)`;
+        }
+      });
+
+      wrapper.appendChild(lbl);
       wrapper.appendChild(cardBox);
       wrapper.appendChild(caption);
-      stage.appendChild(wrapper);
 
-      setTimeout(() => {
-        cardBox.classList.add("flipped");
-      }, 150 + orderIdx * 80);
+      // Celtic Cross special spatial container for positions 0 & 1
+      if (spreadKey === "celtic" && posIdx === 0) {
+        const pair = document.createElement("div");
+        pair.className = "pos-center-pair";
+        pair.appendChild(wrapper);
+        stage.appendChild(pair);
+      } else if (spreadKey === "celtic" && posIdx === 1) {
+        stage.querySelector(".pos-center-pair").appendChild(wrapper);
+      } else {
+        stage.appendChild(wrapper);
+      }
     }
 
-    function renderInterpretations() {
-      const q = questionInput.value.trim();
-      questionDisplay.textContent = q ? `所問之事：「${q}」` : "無特定問題・宇宙自由指引";
-      const labels = SPREAD_CONFIG[spreadKey].labels;
+    function flipSingleCard(cardBox, caption, posIdx) {
+      if (drawnCards.length < SPREADS[spreadKey].count) {
+        showToast("請先完成所有抽牌再翻開牌面");
+        return;
+      }
+      if (cardBox.classList.contains("flipped")) return;
 
-      interpretationsList.innerHTML = "";
+      cardBox.classList.add("flipped");
+      caption.classList.add("revealed");
+      const tones = [392, 440, 493.88, 523.25, 587.33, 659.25];
+      SoundFX.playChime(tones[posIdx % tones.length]);
+
+      flippedCount++;
+      if (flippedCount === SPREADS[spreadKey].count) {
+        revealAllBtn.classList.add("hidden");
+        statusText.textContent = "所有牌面已揭曉，以下為完整聖殿解析";
+        setTimeout(renderFullReading, 550);
+      }
+    }
+
+    revealAllBtn.addEventListener("click", () => {
+      const allBoxes = stage.querySelectorAll(".tarot-card:not(.flipped)");
+      allBoxes.forEach((box, idx) => {
+        const caption = box.nextElementSibling;
+        setTimeout(() => flipSingleCard(box, caption, idx), idx * 180);
+      });
+    });
+
+    // === 7. HOLISTIC SYNTHESIS & ELEMENT ANALYSIS ===
+    function renderFullReading() {
+      const q = document.getElementById("questionInput").value.trim();
+      document.getElementById("questionDisplay").textContent =
+        `【${selectedTopic}】${q ? `「${q}」` : "宇宙自由指引"} ｜ ${SPREADS[spreadKey].name}`;
+
+      // Element Calculations
+      const counts = { fire: 0, water: 0, air: 0, earth: 0 };
+      let majorCount = 0;
+      let uprightCount = 0;
+      drawnCards.forEach(c => {
+        counts[c.elem]++;
+        if (c.suit === "major") majorCount++;
+        if (!c.isReversed) uprightCount++;
+      });
+
+      const total = drawnCards.length;
+      const elemMeta = [
+        { key: "fire", label: "🔥 火・行動熱情", color: "var(--fire)" },
+        { key: "water", label: "💧 水・情感直覺", color: "var(--water)" },
+        { key: "air", label: "🌬️ 風・思維溝通", color: "var(--air)" },
+        { key: "earth", label: "🌿 土・務實物質", color: "var(--earth)" }
+      ];
+
+      const barsHTML = elemMeta.map(m => {
+        const pct = Math.round((counts[m.key] / total) * 100);
+        return `
+          <div class="elem-row">
+            <span class="elem-name">${m.label}</span>
+            <div class="elem-bar-bg"><div class="elem-bar-fill" style="width:${pct}%; background:${m.color};"></div></div>
+            <span class="elem-pct">${pct}%</span>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("elementBars").innerHTML = barsHTML;
+
+      const revCount = total - uprightCount;
+      document.getElementById("ratioSummary").textContent =
+        `大阿爾克那宿命張數：${majorCount}/${total} ｜ 正位 ${uprightCount} 張・逆位 ${revCount} 張`;
+
+      // Generate Dynamic Holistic Synthesis
+      const sortedElems = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const topElem = sortedElems[0][0];
+      const elemDesc = {
+        fire: "牌陣中「火元素」能量最為澎湃，顯示目前局勢的核心推動力來自你的行動勇氣、野心與內在熱情，切忌觀望猶豫。",
+        water: "牌陣中「水元素」佔據主導，暗示這件事深受情感流動、直覺感應與人際羈絆牽動，用心感受比純粹算計更重要。",
+        air: "牌陣中「風元素」能量鮮明，代表理智思考、關鍵對話、資訊判讀與果斷決策將是打開局面的鑰匙。",
+        earth: "牌陣中「土元素」十分厚實，意味著腳踏實地、財務評估、耐心耕耘與實際執行力，才是決定成敗的關鍵。"
+      };
+
+      const majorNote = majorCount === 0
+        ? "本次全數為小阿爾克那，代表事件主導權高度掌握在你日常的選擇與行動中，隨時可以透過調整做法改變結果。"
+        : majorCount >= Math.ceil(total / 2)
+        ? "大阿爾克那比例極高，顯示這並非單純的小事，而是牽動你人生階段轉折與靈魂成長的重要課題。"
+        : "大阿爾克那與小阿爾克那交織，既有命運大方向的推進，也需要你落實生活中的細節經營。";
+
+      const orientNote = uprightCount >= revCount
+        ? "整體正位能量居多，象徵事態動能順暢且具備顯化條件；"
+        : "牌面出現較多逆位提醒，表示目前存在內在猶豫、外在延遲或尚未釐清的隱憂，適合先盤整再推進；";
+
+      const finalCard = drawnCards[drawnCards.length - 1];
+      const finalAdvice = `最後落點的「${finalCard.name}（${finalCard.isReversed ? "逆位" : "正位"}）」指引你在${selectedTopic}上：${finalCard.isReversed ? finalCard.rev : finalCard.up}`;
+
+      document.getElementById("holisticSummary").textContent =
+        `${elemDesc[topElem]} ${majorNote} ${orientNote}${finalAdvice}`;
+
+      // Card-by-Card List
+      const list = document.getElementById("interpretationsList");
+      list.innerHTML = "";
+      const labels = SPREADS[spreadKey].labels;
       drawnCards.forEach((card, idx) => {
+        const isRev = card.isReversed;
         const item = document.createElement("div");
         item.className = "interp-item";
-        const isRev = card.isReversed;
-        const badgeClass = isRev ? "reversed" : "upright";
-        const badgeText = isRev ? "逆位" : "正位";
-        const keywords = isRev ? card.kRev : card.kUp;
-        const meaning = isRev ? card.rev : card.up;
-
         item.innerHTML = `
           <div class="interp-thumb card-frame-mat ${isRev ? 'reversed' : ''}">
             ${createCardVisualHTML(card, false, false)}
@@ -1321,84 +1734,177 @@
               <span class="interp-pos">${labels[idx]}</span>
               <span class="interp-name">${card.name}</span>
               <span class="interp-en">${card.en}</span>
-              <span class="badge ${badgeClass}">${badgeText}</span>
+              <span class="badge ${isRev ? 'reversed' : 'upright'}">${isRev ? '逆位' : '正位'}</span>
             </div>
-            <div class="interp-keywords">關鍵字：${keywords}</div>
-            <p>${meaning}</p>
+            <div class="interp-keywords">關鍵字：${isRev ? card.kRev : card.kUp}</div>
+            <p>${isRev ? card.rev : card.up}</p>
           </div>
         `;
-        interpretationsList.appendChild(item);
+        list.appendChild(item);
       });
 
       readingSection.classList.add("visible");
       readingSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function resetToSetup() {
+    // Save to Journal & Copy
+    function updateJournalBadge() {
+      document.getElementById("journalCount").textContent = `(${journalEntries.length})`;
+    }
+    updateJournalBadge();
+
+    document.getElementById("saveJournalBtn").addEventListener("click", (e) => {
+      if (readingSaved) return;
+      const entry = {
+        id: Date.now(),
+        date: new Date().toLocaleString("zh-TW", { hour12: false }),
+        topic: selectedTopic,
+        question: document.getElementById("questionInput").value.trim() || "無特定問題",
+        spread: SPREADS[spreadKey].name,
+        cards: drawnCards.map((c, i) => ({
+          pos: SPREADS[spreadKey].labels[i],
+          name: c.name,
+          isReversed: c.isReversed
+        })),
+        summary: document.getElementById("holisticSummary").textContent,
+        note: ""
+      };
+      journalEntries.unshift(entry);
+      localStorage.setItem(journalKey, JSON.stringify(journalEntries));
+      updateJournalBadge();
+      readingSaved = true;
+      e.target.textContent = "✓ 已收藏至手札";
+      e.target.disabled = true;
+      showToast("已成功收藏至個人占卜手札");
+    });
+
+    document.getElementById("copyReadingBtn").addEventListener("click", () => {
+      const q = document.getElementById("questionInput").value.trim() || "無特定問題";
+      const labels = SPREADS[spreadKey].labels;
+      let txt = `【聖殿古卷塔羅占卜紀錄】\n領域：${selectedTopic}｜牌陣：${SPREADS[spreadKey].name}\n問題：${q}\n\n`;
+      drawnCards.forEach((c, i) => {
+        const ori = c.isReversed ? "逆位" : "正位";
+        txt += `▸ ${labels[i]}：${c.name}（${ori}）\n  解析：${c.isReversed ? c.rev : c.up}\n`;
+      });
+      txt += `\n✦ 綜合靈性結語：\n${document.getElementById("holisticSummary").textContent}`;
+      navigator.clipboard.writeText(txt).then(() => showToast("已複製完整占卜解析到剪貼簿"));
+    });
+
+    function resetApp() {
       readingArea.classList.add("hidden");
       setupPanel.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+    document.getElementById("abortBtn").addEventListener("click", resetApp);
+    document.getElementById("resetBtn").addEventListener("click", resetApp);
 
-    abortBtn.addEventListener("click", resetToSetup);
-    resetBtn.addEventListener("click", resetToSetup);
-
-    // === GALLERY LOGIC ===
-    let currentSuitFilter = "all";
-
+    // === 8. GALLERY VIEW ===
+    let suitFilter = "all";
     function renderGallery() {
-      const term = gallerySearch.value.trim().toLowerCase();
-      const filtered = TAROT_DECK.filter(c => {
-        const suitMatch = currentSuitFilter === "all" || c.suit === currentSuitFilter;
-        const textMatch = !term ||
-          c.name.toLowerCase().includes(term) ||
-          c.en.toLowerCase().includes(term) ||
-          c.kUp.toLowerCase().includes(term) ||
-          c.kRev.toLowerCase().includes(term);
-        return suitMatch && textMatch;
-      });
-
-      galleryGrid.innerHTML = "";
-      filtered.forEach(card => {
+      const term = document.getElementById("gallerySearch").value.trim().toLowerCase();
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = "";
+      TAROT_DECK.filter(c => {
+        const sOk = suitFilter === "all" || c.suit === suitFilter;
+        const tOk = !term || c.name.toLowerCase().includes(term) || c.en.toLowerCase().includes(term) || c.kUp.toLowerCase().includes(term) || c.kRev.toLowerCase().includes(term);
+        return sOk && tOk;
+      }).forEach(card => {
         const el = document.createElement("div");
         el.className = "gallery-card";
         el.innerHTML = `
-          <div class="gallery-img-box card-frame-mat">
-            ${createCardVisualHTML(card, false, true)}
-          </div>
+          <div class="gallery-img-box card-frame-mat">${createCardVisualHTML(card, false, true)}</div>
           <div class="gallery-title">${card.name}</div>
           <div class="gallery-sub">${card.en}</div>
         `;
-        el.addEventListener("click", () => openCardModal(card));
-        galleryGrid.appendChild(el);
+        el.addEventListener("click", () => {
+          document.getElementById("modalImgBox").innerHTML = createCardVisualHTML(card, false, false);
+          document.getElementById("modalTitle").textContent = card.name;
+          document.getElementById("modalMeta").textContent = `${card.en} ｜ ${card.suitName}`;
+          document.getElementById("modalUpKey").textContent = `關鍵字：${card.kUp}`;
+          document.getElementById("modalUpText").textContent = card.up;
+          document.getElementById("modalRevKey").textContent = `關鍵字：${card.kRev}`;
+          document.getElementById("modalRevText").textContent = card.rev;
+          document.getElementById("cardModal").classList.remove("hidden");
+        });
+        grid.appendChild(el);
       });
     }
 
-    filterPills.forEach(pill => {
-      pill.addEventListener("click", () => {
-        filterPills.forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        currentSuitFilter = pill.dataset.suit;
+    document.querySelectorAll(".filter-pill").forEach(p => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+        suitFilter = p.dataset.suit;
         renderGallery();
       });
     });
+    document.getElementById("gallerySearch").addEventListener("input", renderGallery);
+    document.getElementById("modalClose").addEventListener("click", () => document.getElementById("cardModal").classList.add("hidden"));
+    document.getElementById("cardModal").addEventListener("click", (e) => {
+      if (e.target.id === "cardModal") e.target.classList.add("hidden");
+    });
 
-    gallerySearch.addEventListener("input", renderGallery);
+    // === 9. JOURNAL VIEW ===
+    function renderJournal() {
+      const list = document.getElementById("journalList");
+      if (!journalEntries.length) {
+        list.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:2rem 0;">目前尚無收藏的占卜紀錄。完成占卜後點擊「收藏至占卜手札」即可保存。</p>`;
+        return;
+      }
+      list.innerHTML = "";
+      journalEntries.forEach(entry => {
+        const div = document.createElement("div");
+        div.className = "journal-entry";
+        const chips = entry.cards.map(c =>
+          `<span class="journal-chip">${c.pos}：<strong>${c.name}</strong> <span style="color:${c.isReversed ? 'var(--reversed)' : 'var(--upright)'}">(${c.isReversed ? '逆' : '正'})</span></span>`
+        ).join("");
 
-    function openCardModal(card) {
-      document.getElementById("modalImgBox").innerHTML = createCardVisualHTML(card, false, false);
-      document.getElementById("modalTitle").textContent = card.name;
-      document.getElementById("modalMeta").textContent = `${card.en} ｜ ${card.suitName}`;
-      document.getElementById("modalUpKey").textContent = `關鍵字：${card.kUp}`;
-      document.getElementById("modalUpText").textContent = card.up;
-      document.getElementById("modalRevKey").textContent = `關鍵字：${card.kRev}`;
-      document.getElementById("modalRevText").textContent = card.rev;
-      cardModal.classList.remove("hidden");
+        div.innerHTML = `
+          <div class="journal-top">
+            <div><strong>【${entry.topic}】${entry.spread}</strong> — ${entry.question}</div>
+            <div style="font-size:0.82rem; color:var(--text-muted);">${entry.date}</div>
+          </div>
+          <div class="journal-cards-list">${chips}</div>
+          <p style="font-size:0.9rem; color:var(--text-main); margin-bottom:0.8rem;">${entry.summary}</p>
+          <textarea rows="2" placeholder="寫下你的事後驗證與心靈筆記..." data-id="${entry.id}" class="journal-note-input">${entry.note || ""}</textarea>
+          <div style="text-align:right; margin-top:0.5rem;">
+            <button type="button" class="pill-btn delete-entry-btn" data-id="${entry.id}" style="color:var(--reversed); border-color:rgba(252,165,165,0.3);">刪除紀錄</button>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      list.querySelectorAll(".journal-note-input").forEach(ta => {
+        ta.addEventListener("change", () => {
+          const id = Number(ta.dataset.id);
+          const target = journalEntries.find(x => x.id === id);
+          if (target) {
+            target.note = ta.value;
+            localStorage.setItem(journalKey, JSON.stringify(journalEntries));
+            showToast("心得筆記已自動儲存");
+          }
+        });
+      });
+
+      list.querySelectorAll(".delete-entry-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          journalEntries = journalEntries.filter(x => x.id !== id);
+          localStorage.setItem(journalKey, JSON.stringify(journalEntries));
+          updateJournalBadge();
+          renderJournal();
+        });
+      });
     }
 
-    modalClose.addEventListener("click", () => cardModal.classList.add("hidden"));
-    cardModal.addEventListener("click", (e) => {
-      if (e.target === cardModal) cardModal.classList.add("hidden");
+    document.getElementById("clearJournalBtn").addEventListener("click", () => {
+      if (!journalEntries.length) return;
+      if (confirm("確定要清空所有個人占卜手札紀錄嗎？")) {
+        journalEntries = [];
+        localStorage.removeItem(journalKey);
+        updateJournalBadge();
+        renderJournal();
+      }
     });
   </script>
 </body>
